@@ -1,0 +1,4908 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Zahlenrad (Almanca Sayı Çarkı 0–100)</title>
+<style>
+  :root {
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --radius-lg: 16px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --transition: 160ms ease;
+
+    /* Instagram Signature Palette */
+    --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    --ig-gradient-h: linear-gradient(90deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+
+    /* Semantic Morphology Colors */
+    --ones-color: #38a8ff;
+    --ones-bg: rgba(0, 149, 246, 0.14);
+    --ones-border: rgba(0, 149, 246, 0.45);
+
+    --conn-color: #a8a8a8;
+    --conn-bg: rgba(168, 168, 168, 0.12);
+    --conn-border: rgba(168, 168, 168, 0.35);
+
+    --tens-color: #ff8c38;
+    --tens-bg: rgba(255, 122, 0, 0.14);
+    --tens-border: rgba(255, 122, 0, 0.45);
+
+    --tip-color: #f6b94c;
+    --tip-bg: rgba(240, 148, 51, 0.12);
+    --tip-border: rgba(240, 148, 51, 0.4);
+
+    --green: #00ba7c;
+    --green-hover: #009e68;
+    --green-bg: rgba(0, 186, 124, 0.14);
+    --red: #ed4956;
+    --red-hover: #d93644;
+    --red-bg: rgba(237, 73, 86, 0.14);
+
+    /* Dark Theme (Default — Instagram True Black) */
+    --bg: #000000;
+    --bg-grad: none;
+    --surface: #121212;
+    --surface-solid: #121212;
+    --surface-2: #1c1c1e;
+    --surface-3: #2a2a2d;
+    --text: #f5f5f5;
+    --text-muted: #a8a8a8;
+    --border: #262626;
+    --border-strong: #3a3a3d;
+    --accent: #f5f5f5;
+    --accent-ink: #000000;
+    --pill-active-bg: #f5f5f5;
+    --pill-active-text: #000000;
+    --mode-active-bg: #2c2c2e;
+    --mode-active-text: #f5f5f5;
+    --primary: #0095f6;
+    --primary-hover: #1877f2;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+    --wheel-ring: #1c1c1e;
+    --wheel-rim: #f5f5f5;
+    --wheel-divider: #121212;
+    --wheel-text: #ffffff;
+    --wheel-hub-bg: #121212;
+    --wheel-hub-text: #f5f5f5;
+  }
+
+  [data-theme="light"] {
+    --ones-color: #0074cc;
+    --ones-bg: rgba(0, 149, 246, 0.1);
+    --ones-border: rgba(0, 149, 246, 0.42);
+
+    --conn-color: #525252;
+    --conn-bg: rgba(115, 115, 115, 0.1);
+    --conn-border: rgba(115, 115, 115, 0.35);
+
+    --tens-color: #d95800;
+    --tens-bg: rgba(255, 122, 0, 0.1);
+    --tens-border: rgba(255, 122, 0, 0.42);
+
+    --tip-color: #9a5b00;
+    --tip-bg: rgba(240, 148, 51, 0.13);
+    --tip-border: rgba(230, 104, 60, 0.42);
+
+    --green: #16a34a;
+    --green-hover: #15803d;
+    --green-bg: rgba(22, 163, 74, 0.11);
+    --red: #ed4956;
+    --red-hover: #d93644;
+    --red-bg: rgba(237, 73, 86, 0.11);
+
+    /* Light Theme — Instagram Clean White */
+    --bg: #fafafa;
+    --bg-grad: none;
+    --surface: #ffffff;
+    --surface-solid: #ffffff;
+    --surface-2: #efefef;
+    --surface-3: #e4e4e7;
+    --text: #0f1419;
+    --text-muted: #737373;
+    --border: #dbdbdb;
+    --border-strong: #c7c7cc;
+    --accent: #262626;
+    --accent-ink: #ffffff;
+    --pill-active-bg: #262626;
+    --pill-active-text: #ffffff;
+    --mode-active-bg: #ffffff;
+    --mode-active-text: #0f1419;
+    --primary: #0095f6;
+    --primary-hover: #1877f2;
+    --shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --wheel-ring: #efefef;
+    --wheel-rim: #dbdbdb;
+    --wheel-divider: #ffffff;
+    --wheel-text: #ffffff;
+    --wheel-hub-bg: #ffffff;
+    --wheel-hub-text: #0f1419;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    color: var(--text);
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    border: none;
+    background: none;
+    transition: background var(--transition), transform 100ms ease, border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .icon-svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .icon-svg.lg {
+    width: 21px;
+    height: 21px;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .app {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 16px 8px;
+    gap: 10px;
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+
+  /* Instagram Signature Top Hairline */
+  .ig-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--ig-gradient-h);
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  /* Screen-Edge Evaluation Glow */
+  #edgeGlow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+  }
+
+  @keyframes edgeFlashGreen {
+    0% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(34, 197, 94, 0); }
+    18% { opacity: 1; box-shadow: inset 0 0 90px 26px rgba(34, 197, 94, 0.72); }
+    100% { opacity: 0; box-shadow: inset 0 0 110px 10px rgba(34, 197, 94, 0); }
+  }
+
+  @keyframes edgeFlashRed {
+    0% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); }
+    18% { opacity: 1; box-shadow: inset 0 0 90px 26px rgba(239, 68, 68, 0.72); }
+    100% { opacity: 0; box-shadow: inset 0 0 110px 10px rgba(239, 68, 68, 0); }
+  }
+
+  #edgeGlow.glow-green {
+    animation: edgeFlashGreen 760ms ease-out forwards;
+  }
+
+  #edgeGlow.glow-red {
+    animation: edgeFlashRed 760ms ease-out forwards;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-ring {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: var(--ig-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-flag {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--surface);
+  }
+  .brand-flag i { flex: 1; display: block; }
+  .brand-flag .b { background: #111827; }
+  .brand-flag .r { background: #dc2626; }
+  .brand-flag .g { background: #facc15; }
+
+  .brand-text h1 {
+    font-size: clamp(1.08rem, 1.48vw, 1.38rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .brand-text small {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    display: block;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    gap: 4px;
+  }
+
+  .mode-btn {
+    padding: 9px 14px;
+    min-height: 42px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: clamp(0.82rem, 0.94vw, 0.94rem);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .mode-btn.active {
+    background: var(--mode-active-bg);
+    color: var(--mode-active-text);
+    box-shadow: var(--shadow-sm);
+    font-weight: 700;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    min-width: 48px;
+    height: 46px;
+    padding: 0 12px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .icon-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+  }
+
+  .icon-btn .btn-label {
+    font-size: 0.82rem;
+  }
+
+  .lang-select {
+    height: 46px;
+    padding: 0 10px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    max-width: 152px;
+    outline: none;
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .lang-select:hover {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+  }
+
+  .lang-select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .lang-select option {
+    background: var(--surface-solid);
+    color: var(--text);
+  }
+
+  /* Teacher Control Strip */
+  .control-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+
+  .pill-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-btn {
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background: var(--surface-3);
+  }
+
+  .filter-btn.active {
+    background: var(--pill-active-bg);
+    color: var(--pill-active-text);
+    border-color: var(--pill-active-bg);
+    font-weight: 700;
+  }
+
+  .filter-btn .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: #ed4956;
+    color: #ffffff;
+  }
+
+  .filter-btn.active .badge {
+    background: #ed4956;
+    color: #ffffff;
+  }
+
+  .pool-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .toggle-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    user-select: none;
+    min-height: 44px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .toggle-wrap input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .switch-track {
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    position: relative;
+    transition: background var(--transition);
+    flex-shrink: 0;
+  }
+
+  .switch-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform var(--transition);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .toggle-wrap input:checked + .switch-track {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .toggle-wrap input:checked + .switch-track .switch-thumb {
+    transform: translateX(20px);
+  }
+
+  .remaining-badge {
+    min-height: 44px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .remaining-badge strong {
+    color: var(--text);
+    font-size: 0.98rem;
+  }
+
+  .reset-pool-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .reset-pool-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+  }
+
+  .timer-selector {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding-left: 6px;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .timer-selector.visible {
+    display: inline-flex;
+  }
+
+  .timer-selector-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .timer-opt {
+    min-height: 40px;
+    padding: 6px 11px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .timer-opt.active {
+    background: var(--tens-bg);
+    border-color: var(--tens-border);
+    color: var(--tens-color);
+  }
+
+  /* Main Grid (Mode-aware) */
+  .main-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(340px, 1.05fr) minmax(380px, 1.15fr) minmax(240px, 0.65fr);
+    gap: 14px;
+  }
+
+  .app.mode-learn .main-grid {
+    grid-template-columns: minmax(460px, 1.3fr) minmax(380px, 1fr);
+  }
+
+  .app.mode-practice .main-grid {
+    grid-template-columns: minmax(520px, 1.65fr) minmax(240px, 0.55fr);
+  }
+
+  .app.mode-learn .wheel-panel,
+  .app.mode-learn .stats-panel,
+  .app.mode-learn .eval-row,
+  .app.mode-learn .countdown-bar-wrap,
+  .app.mode-learn .exam-only,
+  .app.mode-learn .practice-panel {
+    display: none !important;
+  }
+
+  .app.mode-exam .board-panel,
+  .app.mode-exam .practice-panel {
+    display: none !important;
+  }
+
+  .app.mode-practice .board-panel,
+  .app.mode-practice .wheel-panel,
+  .app.mode-practice .result-panel,
+  .app.mode-practice .timer-selector {
+    display: none !important;
+  }
+
+  /* =========================================================
+   * MODE 3: ÜBUNG (SCHREIBEN + ZAHL FINDEN)
+   * ========================================================= */
+  .practice-panel {
+    padding: 16px 20px;
+    gap: 14px;
+  }
+
+  .practice-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .submode-switch {
+    display: inline-flex;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    gap: 4px;
+  }
+
+  .submode-btn {
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .submode-btn.active {
+    background: var(--mode-active-bg);
+    color: var(--mode-active-text);
+    box-shadow: var(--shadow-sm);
+    font-weight: 700;
+  }
+
+  .practice-hint {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .practice-view {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  .practice-view.hidden {
+    display: none;
+  }
+
+  /* Schreiben View */
+  .write-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 6px 0;
+  }
+
+  .write-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .write-numeral {
+    font-size: clamp(4.2rem, 8.2vw, 7.6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+
+  .write-numeral.empty {
+    color: var(--text-muted);
+    opacity: 0.45;
+  }
+
+  .write-input-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .write-input {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: clamp(1.25rem, 2vw, 1.7rem);
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .write-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 149, 246, 0.2);
+  }
+
+  .write-input.is-correct {
+    border-color: var(--green);
+    background: var(--green-bg);
+  }
+
+  .write-input.is-wrong {
+    border-color: var(--red);
+    background: var(--red-bg);
+  }
+
+  .umlaut-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .umlaut-btn {
+    min-width: 54px;
+    min-height: 46px;
+    padding: 6px 14px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .umlaut-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+    border-color: var(--primary);
+  }
+
+  .umlaut-btn.util {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .write-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .practice-feedback {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .practice-feedback.hidden {
+    display: none;
+  }
+
+  .practice-feedback.ok {
+    border-color: var(--green);
+    background: var(--green-bg);
+  }
+
+  .practice-feedback.err {
+    border-color: var(--red);
+    background: var(--red-bg);
+  }
+
+  .fb-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .practice-feedback.ok .fb-title { color: var(--green); }
+  .practice-feedback.err .fb-title { color: var(--red); }
+
+  .fb-compare {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* Zahl finden View */
+  .find-prompt-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .find-prompt-word {
+    font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .find-prompt-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .find-grid-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .find-top-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .find-feedback-inline {
+    flex: 1;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .find-feedback-inline.ok {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+  }
+
+  .find-feedback-inline.err {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+  }
+
+  .find-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    gap: 5px;
+  }
+
+  .num-cell.is-correct {
+    background: var(--green) !important;
+    color: #ffffff !important;
+    border-color: var(--green) !important;
+    opacity: 1 !important;
+    font-weight: 800;
+  }
+
+  .num-cell.is-wrong {
+    background: var(--red) !important;
+    color: #ffffff !important;
+    border-color: var(--red) !important;
+    opacity: 1 !important;
+    font-weight: 800;
+  }
+
+  .find-sub-btn {
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .find-sub-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+  }
+
+  .find-next-btn {
+    min-height: 44px;
+    padding: 7px 16px;
+    border-radius: 10px;
+    background: var(--ig-gradient);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .find-next-btn:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  /* Teaching Mode: 10x10 Number Board */
+  .board-panel {
+    padding: 14px 16px 16px;
+    gap: 10px;
+  }
+
+  .board-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .zero-cell {
+    min-height: 46px;
+    padding: 6px 18px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 1.28rem;
+    font-weight: 900;
+  }
+
+  .zero-cell span {
+    font-size: 0.9rem;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+
+  .board-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .legend-dot.ones { background: var(--ones-color); }
+  .legend-dot.conn { background: var(--conn-color); }
+  .legend-dot.tens { background: var(--tens-color); }
+  .legend-dot.tip  { background: var(--tip-color); }
+
+  .number-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    gap: 6px;
+  }
+
+  .num-cell {
+    position: relative;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: clamp(1rem, 1.55vw, 1.5rem);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .num-cell.zero-cell {
+    padding: 6px 18px;
+  }
+
+  .num-cell:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background: var(--surface-3);
+  }
+
+  .num-cell.is-ten {
+    background: var(--tens-bg);
+    border-color: var(--tens-border);
+    color: var(--tens-color);
+  }
+
+  .num-cell.is-ten:hover:not(:disabled) {
+    background: rgba(255, 122, 0, 0.22);
+  }
+
+  .num-cell.has-tip::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ig-gradient);
+  }
+
+  .num-cell.is-dimmed {
+    opacity: 0.28;
+  }
+
+  .num-cell.is-selected {
+    background: var(--ig-gradient) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 12px rgba(220, 39, 67, 0.35);
+    transform: scale(1.04);
+    z-index: 2;
+    opacity: 1 !important;
+    font-weight: 800;
+  }
+
+  .num-cell.is-selected.has-tip::after {
+    background: #ffffff;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Left: Wheel Stage */
+  .wheel-panel {
+    padding: 14px 16px 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .wheel-stage {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .wheel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #wheelCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .pointer-wrap {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none;
+    transform-origin: 50% 10px;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
+  }
+
+  @keyframes pointerTick {
+    0% { transform: translateX(-50%) rotate(0deg); }
+    35% { transform: translateX(-50%) rotate(-14deg); }
+    100% { transform: translateX(-50%) rotate(0deg); }
+  }
+
+  .pointer-wrap.tick {
+    animation: pointerTick 95ms ease-out;
+  }
+
+  .spin-btn {
+    width: 100%;
+    max-width: 440px;
+    min-height: 58px;
+    border-radius: 14px;
+    background: var(--ig-gradient);
+    color: #ffffff;
+    font-size: clamp(1.06rem, 1.38vw, 1.28rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 16px rgba(220, 39, 67, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .spin-btn:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  /* Center: Result Card */
+  .result-panel {
+    padding: 16px 20px;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+  }
+
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .result-mode-tag {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .result-mode-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .countdown-bar-wrap {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 240px;
+  }
+
+  .countdown-bar-wrap.visible {
+    display: flex;
+  }
+
+  .countdown-track {
+    flex: 1;
+    height: 10px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .countdown-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--green);
+    transition: width 90ms linear, background 200ms ease;
+    border-radius: 999px;
+  }
+
+  .countdown-fill.warn {
+    background: var(--tip-color);
+  }
+
+  .countdown-fill.danger {
+    background: var(--red);
+  }
+
+  .countdown-sec {
+    font-size: 1rem;
+    font-weight: 900;
+    min-width: 44px;
+    text-align: right;
+  }
+
+  .number-display-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px 2px;
+  }
+
+  .giant-number {
+    font-size: clamp(4.5rem, 8.8vw, 8.4rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .giant-number.empty {
+    color: var(--text-muted);
+    opacity: 0.45;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.75); opacity: 0.4; }
+    65% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .giant-number.pop {
+    animation: popIn 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .status-hint {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-align: center;
+    max-width: 90%;
+  }
+
+  .action-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .reveal-btn {
+    flex: 1;
+    min-width: 210px;
+    min-height: 50px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .reveal-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+
+  .listen-btn {
+    min-width: 165px;
+    min-height: 50px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .listen-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+  }
+
+  .listen-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    min-height: 16px;
+  }
+
+  /* Answer & Morphology Panel */
+  .answer-box {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .answer-box.hidden {
+    display: none;
+  }
+
+  .german-word {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    word-break: break-word;
+  }
+
+  .german-word .part-ones { color: var(--ones-color); }
+  .german-word .part-conn { color: var(--conn-color); }
+  .german-word .part-tens { color: var(--tens-color); }
+
+  .alt-note {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: -6px;
+  }
+
+  .morph-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .morph-arrow {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  .digit-map {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 1.35rem;
+    font-weight: 900;
+  }
+
+  .digit-chip {
+    padding: 2px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+  }
+
+  .digit-chip.tens {
+    color: var(--tens-color);
+    background: var(--tens-bg);
+    border-color: var(--tens-border);
+  }
+
+  .digit-chip.ones {
+    color: var(--ones-color);
+    background: var(--ones-bg);
+    border-color: var(--ones-border);
+  }
+
+  .morph-pills {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .morph-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 11px;
+    border: 2px solid transparent;
+    font-size: clamp(1rem, 1.45vw, 1.25rem);
+    font-weight: 800;
+  }
+
+  .morph-pill .d-val {
+    font-size: 0.9em;
+    opacity: 0.9;
+    font-weight: 900;
+  }
+
+  .morph-pill.ones {
+    color: var(--ones-color);
+    background: var(--ones-bg);
+    border-color: var(--ones-border);
+  }
+
+  .morph-pill.conn {
+    color: var(--conn-color);
+    background: var(--conn-bg);
+    border-color: var(--conn-border);
+  }
+
+  .morph-pill.tens {
+    color: var(--tens-color);
+    background: var(--tens-bg);
+    border-color: var(--tens-border);
+  }
+
+  .morph-plus {
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+  }
+
+  .grammar-tip {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--tip-bg);
+    border: 1.5px solid var(--tip-border);
+    color: var(--tip-color);
+    font-size: clamp(0.9rem, 1.15vw, 1.02rem);
+    font-weight: 700;
+    text-align: left;
+    line-height: 1.38;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .grammar-tip.hidden {
+    display: none;
+  }
+
+  /* Evaluation Buttons */
+  .eval-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .eval-btn {
+    min-height: 58px;
+    border-radius: 14px;
+    font-size: clamp(1.04rem, 1.35vw, 1.25rem);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #ffffff;
+  }
+
+  .eval-btn.richtig {
+    background: var(--green);
+  }
+  .eval-btn.richtig:hover:not(:disabled) {
+    background: var(--green-hover);
+  }
+
+  .eval-btn.falsch {
+    background: var(--red);
+  }
+  .eval-btn.falsch:hover:not(:disabled) {
+    background: var(--red-hover);
+  }
+
+  .eval-btn.selected {
+    outline: 2.5px solid var(--text);
+    outline-offset: 2px;
+    opacity: 1 !important;
+  }
+
+  /* Right: Scoreboard & History */
+  .stats-panel {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .stat-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-card .val {
+    font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .stat-card.ok .val { color: var(--green); }
+  .stat-card.err .val { color: var(--red); }
+  .stat-card.pct .val { color: var(--primary); }
+
+  .stat-card .lbl {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .history-head h2 {
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+
+  .clear-stats-btn {
+    min-height: 34px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .clear-stats-btn:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--surface-3);
+  }
+
+  .history-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-right: 4px;
+  }
+
+  .history-empty {
+    margin: auto;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 16px;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .history-item.ok {
+    border-left: 4px solid var(--green);
+  }
+
+  .history-item.err {
+    border-left: 4px solid var(--red);
+  }
+
+  .history-num {
+    font-size: 1.08rem;
+    font-weight: 900;
+    min-width: 34px;
+  }
+
+  .history-word {
+    flex: 1;
+    font-weight: 700;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .history-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .history-item.ok .history-badge {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+
+  .history-item.err .history-badge {
+    background: var(--red-bg);
+    color: var(--red);
+  }
+
+  /* Bottom Shortcut Strip & Minimal Developer Credit */
+  .bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 4px 6px 2px;
+    flex-shrink: 0;
+  }
+
+  .shortcut-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 2px 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .shortcut-bar kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.74rem;
+    margin-right: 4px;
+  }
+
+  .dev-credit {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .dev-credit strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* Responsive Stacking below 1100px */
+  @media (max-width: 1100px) {
+    html, body {
+      overflow-y: auto;
+      height: auto;
+    }
+    .app {
+      height: auto;
+      min-height: 100vh;
+    }
+    .topbar {
+      flex-wrap: wrap;
+    }
+    .main-grid,
+    .app.mode-learn .main-grid,
+    .app.mode-practice .main-grid {
+      grid-template-columns: 1fr;
+    }
+    .find-grid {
+      min-height: 360px;
+    }
+    .mode-switch {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .number-grid {
+      min-height: 400px;
+    }
+    .num-cell {
+      font-size: 1rem;
+    }
+    .wheel-container {
+      width: min(86vw, 440px);
+      height: auto;
+    }
+    .stats-panel {
+      max-height: 360px;
+    }
+    .timer-selector {
+      border-left: none;
+      padding-left: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="ig-bar" aria-hidden="true"></div>
+<div id="edgeGlow" aria-hidden="true"></div>
+
+<div class="app mode-learn" id="appRoot">
+  <!-- Top Header Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-ring" aria-hidden="true">
+        <div class="brand-flag"><i class="b"></i><i class="r"></i><i class="g"></i></div>
+      </div>
+      <div class="brand-text">
+        <h1>Zahlenrad 0–100</h1>
+        <small id="brandSub">Almanca Sayı Çarkı · Interaktive Tafel</small>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Modus">
+      <button type="button" class="mode-btn active" id="modeLearnBtn" data-mode="learn" role="tab" aria-selected="true">
+        Lernmodus (Öğretim)
+      </button>
+      <button type="button" class="mode-btn" id="modeExamBtn" data-mode="exam" role="tab" aria-selected="false">
+        Prüfungsmodus (Sözlü)
+      </button>
+      <button type="button" class="mode-btn" id="modePracticeBtn" data-mode="practice" role="tab" aria-selected="false">
+        Übung (Alıştırma)
+      </button>
+    </div>
+
+    <div class="header-actions">
+      <select id="langSelect" class="lang-select" aria-label="Sprache (Dil / Language)"></select>
+      <button type="button" class="icon-btn" id="themeBtn" title="Design wechseln (Tema)" aria-label="Design wechseln (Temayı değiştir)">
+        <span id="themeIcon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn" id="muteBtn" title="Ton ein/aus (Ses)" aria-label="Ton ein/aus (Sesi aç veya kapat)">
+        <span id="muteIcon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn" id="fullscreenBtn" title="Vollbild (Tam Ekran)" aria-label="Vollbild (Tam ekran)">
+        <span id="fsIcon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span><span class="btn-label" id="fsLabel">Vollbild (Tam Ekran)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Teacher Control Strip -->
+  <section class="control-strip" aria-label="Steuerung">
+    <div class="pill-group" role="group" aria-label="Filter">
+      <button type="button" class="filter-btn" data-filter="0-20">0–20</button>
+      <button type="button" class="filter-btn" data-filter="21-100">21–100</button>
+      <button type="button" class="filter-btn active" data-filter="0-100">0–100</button>
+      <button type="button" class="filter-btn" data-filter="stolpersteine" id="stolperBtn">Stolpersteine (Zor Sayılar)</button>
+      <button type="button" class="filter-btn" data-filter="wrong" id="wrongFilterBtn">
+        <span id="wrongFilterLabel">Fehler wiederholen (Hatalılar)</span> <span class="badge" id="wrongCountBadge">0</span>
+      </button>
+    </div>
+
+    <div class="pool-controls">
+      <label class="toggle-wrap exam-only" id="noRepeatWrap" title="Ohne Wiederholung">
+        <input type="checkbox" id="noRepeatToggle">
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+        <span id="noRepeatLabel">Ohne Wiederholung (Tekrarsız)</span>
+      </label>
+
+      <div class="remaining-badge exam-only" aria-live="polite">
+        <span id="remainingLabel">Übrig (Kalan):</span> <strong id="remainingCount">101</strong> / <span id="totalPoolCount">101</span>
+      </div>
+
+      <button type="button" class="reset-pool-btn exam-only" id="resetPoolBtn" title="Zurücksetzen">
+        Zurücksetzen (Sıfırla) ↺
+      </button>
+
+      <div class="timer-selector" id="timerSelector" aria-label="Zeit">
+        <span class="timer-selector-label" id="timerLabel">Zeit (Süre):</span>
+        <button type="button" class="timer-opt active" data-timer="0" id="timerOffBtn">Aus (Kapalı)</button>
+        <button type="button" class="timer-opt" data-timer="5">5 s</button>
+        <button type="button" class="timer-opt" data-timer="10">10 s</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Area -->
+  <main class="main-grid">
+    <!-- Teaching Mode: 10x10 Number Board -->
+    <section class="panel board-panel" id="boardPanel" aria-label="Zahlentafel 0–100">
+      <div class="board-head">
+        <button type="button" class="num-cell zero-cell" data-num="0" id="zeroCell">
+          0 <span>null</span>
+        </button>
+        <div class="board-legend" aria-hidden="true">
+          <span class="legend-item"><i class="legend-dot ones"></i><span id="legOnes">Einer (Birler)</span></span>
+          <span class="legend-item"><i class="legend-dot conn"></i>und</span>
+          <span class="legend-item"><i class="legend-dot tens"></i><span id="legTens">Zehner (Onlar)</span></span>
+          <span class="legend-item"><i class="legend-dot tip"></i><span id="legTip">Regel (İstisna)</span></span>
+        </div>
+      </div>
+      <div class="number-grid" id="numberGrid" role="grid" aria-label="Zahlen 1–100"></div>
+    </section>
+
+    <!-- Left Column: Wheel (Sözlü Modu) -->
+    <section class="panel wheel-panel" aria-label="Zahlenrad">
+      <div class="wheel-stage">
+        <div class="wheel-container" id="wheelContainer">
+          <div class="pointer-wrap" id="wheelPointer" aria-hidden="true">
+            <svg width="42" height="46" viewBox="0 0 44 48">
+              <path d="M22 46 L6 12 Q22 2 38 12 Z" fill="#ffffff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="22" cy="14" r="4.5" fill="#dc2743"/>
+            </svg>
+          </div>
+          <canvas id="wheelCanvas" aria-label="Zahlenrad"></canvas>
+        </div>
+      </div>
+
+      <button type="button" class="spin-btn" id="spinBtn">
+        <svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        <span id="spinLabel">DREHEN (Çevir)</span>
+      </button>
+    </section>
+
+    <!-- Center Column: Result Card -->
+    <section class="panel result-panel" aria-label="Ergebnis (Sonuç Kartı)">
+      <div class="result-header">
+        <div class="result-mode-tag">
+          <span class="result-mode-dot" id="modeDot"></span>
+          <span id="modeTagText">Lernmodus (Öğretim Modu)</span>
+        </div>
+
+        <div class="countdown-bar-wrap" id="countdownWrap" aria-live="polite">
+          <div class="countdown-track">
+            <div class="countdown-fill" id="countdownFill"></div>
+          </div>
+          <span class="countdown-sec" id="countdownText">5 s</span>
+        </div>
+      </div>
+
+      <div class="number-display-box">
+        <div class="giant-number empty" id="giantNumber">—</div>
+        <div class="status-hint" id="statusHint">Zahl auf der Tafel wählen (Tablodan bir sayıya dokunun).</div>
+
+        <div class="answer-box hidden" id="answerBox" aria-live="polite">
+          <div class="german-word" id="germanWord"></div>
+          <div class="alt-note" id="altNote" style="display:none;"></div>
+          <div class="morph-area" id="morphArea"></div>
+          <div class="grammar-tip hidden" id="grammarTip"></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="reveal-btn" id="revealBtn" disabled>
+          <span id="revealIcon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span> <span id="revealLabel">Auflösen (Cevabı Göster)</span>
+        </button>
+        <button type="button" class="listen-btn" id="listenBtn" disabled title="Stimme wird geprüft (Ses kontrol ediliyor)...">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> <span id="listenLabel">Vorlesen (Dinle)</span>
+        </button>
+      </div>
+      <div class="listen-note" id="listenNote"></div>
+
+      <div class="eval-row">
+        <button type="button" class="eval-btn richtig" id="richtigBtn" disabled>
+          <span id="richtigLabel">Richtig (Doğru)</span> <svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <button type="button" class="eval-btn falsch" id="falschBtn" disabled>
+          <span id="falschLabel">Falsch (Yanlış)</span> <svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Column: Scoreboard & History -->
+    <aside class="panel stats-panel" aria-label="Punkte & Verlauf">
+      <div class="stats-grid">
+        <div class="stat-card ok">
+          <span class="val" id="scoreCorrect">0</span>
+          <span class="lbl" id="statOkLabel">Richtig (Doğru)</span>
+        </div>
+        <div class="stat-card err">
+          <span class="val" id="scoreWrong">0</span>
+          <span class="lbl" id="statErrLabel">Falsch (Yanlış)</span>
+        </div>
+        <div class="stat-card pct">
+          <span class="val" id="scorePercent">0%</span>
+          <span class="lbl" id="statPctLabel">Quote (Başarı)</span>
+        </div>
+      </div>
+
+      <div class="history-head">
+        <h2 id="historyTitle">Verlauf (Geçmiş)</h2>
+        <button type="button" class="clear-stats-btn" id="clearStatsBtn">Leeren (Temizle)</button>
+      </div>
+
+      <div class="history-list" id="historyList">
+        <div class="history-empty">Noch keine Einträge (Henüz değerlendirme yok).</div>
+      </div>
+    </aside>
+
+    <!-- Mode 3: Übung (Schreiben + Zahl finden) -->
+    <section class="panel practice-panel" id="practicePanel" aria-label="Übung (Alıştırma)">
+      <div class="practice-head">
+        <div class="submode-switch" role="tablist" aria-label="Übungsart (Alıştırma Türü)">
+          <button type="button" class="submode-btn active" id="subWriteBtn" data-submode="write" role="tab" aria-selected="true">
+            Schreiben (Yazma)
+          </button>
+          <button type="button" class="submode-btn" id="subFindBtn" data-submode="find" role="tab" aria-selected="false">
+            Zahl finden (Sayıyı Bul)
+          </button>
+        </div>
+        <span class="practice-hint" id="practiceHint">Auf Deutsch schreiben (Sayıyı Almanca yazın).</span>
+      </div>
+
+      <!-- Sub-mode A: Schreiben -->
+      <div class="practice-view" id="writeView">
+        <div class="write-center">
+          <div class="write-top-row">
+            <div class="write-numeral" id="writeNumber">42</div>
+            <button type="button" class="listen-btn" id="writeListenBtn" disabled>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span id="writeListenLabel">Vorlesen (Dinle)</span>
+            </button>
+          </div>
+
+          <div class="write-input-wrap">
+            <input type="text" class="write-input" id="writeInput" placeholder="Auf Deutsch schreiben... (Almanca yazın...)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <div class="umlaut-bar" aria-label="Sonderzeichen (Özel Harfler)">
+              <button type="button" class="umlaut-btn" data-char="ß">ß</button>
+              <button type="button" class="umlaut-btn" data-char="ü">ü</button>
+              <button type="button" class="umlaut-btn" data-char="ö">ö</button>
+              <button type="button" class="umlaut-btn" data-char="ä">ä</button>
+              <button type="button" class="umlaut-btn util" id="writeBackBtn" title="Löschen (Sil)">⌫</button>
+              <button type="button" class="umlaut-btn util" id="writeClearBtn">Leeren (Temizle)</button>
+            </div>
+          </div>
+
+          <div class="write-actions">
+            <button type="button" class="reveal-btn" id="writeCheckBtn">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="writeCheckLabel">Prüfen (Kontrol Et)</span>
+            </button>
+            <button type="button" class="spin-btn" id="writeNextBtn" style="min-height:50px;font-size:1rem;max-width:none;">
+              <span id="writeNextLabel">Nächste (Sonraki)</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <div class="practice-feedback hidden" id="writeFeedback" aria-live="polite">
+            <div class="fb-title" id="writeFbTitle"></div>
+            <div class="fb-compare" id="writeFbCompare"></div>
+            <div class="german-word" id="writeFbWord" style="font-size:clamp(1.45rem,2.4vw,2.1rem);"></div>
+            <div class="morph-area" id="writeFbMorph"></div>
+            <div class="grammar-tip hidden" id="writeFbTip"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-mode B: Zahl finden -->
+      <div class="practice-view hidden" id="findView">
+        <div class="find-prompt-bar">
+          <div class="find-prompt-word" id="findPromptWord">—</div>
+          <div class="find-prompt-actions">
+            <button type="button" class="find-sub-btn" id="findListenBtn" disabled style="min-width:130px;">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span id="findListenLabel">Vorlesen (Dinle)</span>
+            </button>
+            <button type="button" class="find-next-btn" id="findNextBtn">
+              <span id="findNextLabel">Nächste (Sonraki)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="find-grid-wrap">
+          <div class="find-top-row">
+            <button type="button" class="num-cell zero-cell" data-find-num="0" id="findZeroCell">
+              0 <span>null</span>
+            </button>
+            <div class="find-feedback-inline" id="findFeedback" aria-live="polite">
+              <span>Welche Zahl ist das? (Bu hangi sayı? Tablodan tıklayın.)</span>
+            </div>
+          </div>
+          <div class="find-grid" id="findGrid" role="grid" aria-label="Zahlentafel (Sayı Seçim Tablosu)"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Keyboard Shortcut Bar & Developer Credit -->
+  <footer class="bottom-bar" aria-label="Tastenkürzel (Kısayollar)">
+    <div class="shortcut-bar" id="shortcutBar">
+      <span>Zahl wählen (Sayı seç)</span>
+      <span><kbd>←</kbd>/<kbd>→</kbd>Vor/Zurück (Önceki/Sonraki)</span>
+      <span><kbd>Enter</kbd>Auflösen/Verbergen (Göster/Gizle)</span>
+    </div>
+    <div class="dev-credit" id="devCredit">Entwickler (Geliştirici): <strong>Yusuf Aras</strong></div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+   * 1. DETERMINISTIC GERMAN NUMBER ENGINE (0–100)
+   * ========================================================= */
+  const ONES_STANDALONE = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'];
+  const ONES_COMPOUND   = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'];
+  const TEENS = {
+    10: 'zehn',
+    11: 'elf',
+    12: 'zwölf',
+    13: 'dreizehn',
+    14: 'vierzehn',
+    15: 'fünfzehn',
+    16: 'sechzehn',
+    17: 'siebzehn',
+    18: 'achtzehn',
+    19: 'neunzehn'
+  };
+  const TEEN_ONES_PART = {
+    13: 'drei',
+    14: 'vier',
+    15: 'fünf',
+    16: 'sech',
+    17: 'sieb',
+    18: 'acht',
+    19: 'neun'
+  };
+  const TENS = {
+    20: 'zwanzig',
+    30: 'dreißig',
+    40: 'vierzig',
+    50: 'fünfzig',
+    60: 'sechzig',
+    70: 'siebzig',
+    80: 'achtzig',
+    90: 'neunzig'
+  };
+
+  /* =========================================================
+   * 1b. 20-LANGUAGE MOTHER-TONGUE DICTIONARY (Deutsch + (<Native>))
+   * ========================================================= */
+  const I18N = {
+    tr: {
+      label: 'TR · Türkçe', brandSub: 'Almanca Sayı Çarkı',
+      modeLearn: 'Öğretim', modeExam: 'Sözlü', modePractice: 'Alıştırma',
+      modeLearnTag: 'Öğretim Modu', modeExamTag: 'Sözlü Modu',
+      themeTip: 'Tema', muteTip: 'Ses', fsTip: 'Tam Ekran', fullscreen: 'Tam Ekran',
+      hardNums: 'Zor Sayılar', errors: 'Hatalılar', noRepeat: 'Tekrarsız',
+      remaining: 'Kalan', reset: 'Sıfırla', time: 'Süre', off: 'Kapalı',
+      ones: 'Birler', tens: 'Onlar', rule: 'İstisna', ruleTip: 'Özel kural / ipucu',
+      spin: 'Çevir', reveal: 'Cevabı Göster', hide: 'Gizle', listen: 'Dinle',
+      noVoice: 'Ses Yok', noVoiceNote: 'Almanca ses paketi yüklü değil.', ttsErr: 'Sesli okuma başlatılamadı.',
+      correct: 'Doğru', wrong: 'Yanlış', rate: 'Başarı', history: 'Geçmiş',
+      clear: 'Temizle', emptyHist: 'Henüz değerlendirme yok.',
+      subWrite: 'Yazma', subFind: 'Sayıyı Bul',
+      writeHint: 'Sayıyı Almanca yazın.', findHint: 'Doğru sayıyı tablodan seçin.',
+      writePh: 'Almanca yazın...', check: 'Kontrol Et', next: 'Sonraki',
+      findAsk: 'Bu hangi sayı? Tablodan tıklayın.', yourAns: 'Yazdığın', correctAns: 'Doğrusu',
+      statusLearn: 'Tablodan bir sayıya dokunun.', statusLearnSel: 'Başka sayı seçin veya ok tuşlarını kullanın.',
+      statusExam: 'Başlamak için çevirin veya Space tuşuna basın.', statusSpin: 'Çark dönüyor...',
+      statusLanded: 'Öğrenci okusun, sonra cevabı açın.', statusRevealed: 'Değerlendirin veya tekrar çevirin.',
+      statusFilter: 'Filtre seçildi — çarkı çevirin!', statusReset: 'Havuz sıfırlandı — çevirmeye hazır!',
+      statusNoErr: 'Henüz hatalı işaretlenen sayı yok.', statusDone: 'Tüm sayılar bitti, sıfırlayın.',
+      arrow21: 'Önce birler, sonra onlar', arrow13: 'Önce birler, sonra 10',
+      scPick: 'Sayı seç', scPrevNext: 'Önceki/Sonraki', scShowHide: 'Göster/Gizle',
+      scCheckNext: 'Kontrol Et / Sonraki', scClickNum: 'Tablodan sayıyı tıklayın', dev: 'Geliştirici',
+      t1: "Tek başınayken 'eins' olur; bileşik sayılarda '-s' düşer (örn. 21 → einundzwanzig).",
+      t11: "Düzensiz sayı: 'einzehn' değil → elf.",
+      t12: "Düzensiz sayı: 'zweizehn' değil → zwölf.",
+      t16: "Dikkat: 'sechs' sonundaki 's' düşer → sechzehn.",
+      t17: "Dikkat: 'sieben' sonundaki 'en' düşer → siebzehn.",
+      t30: "Dikkat: '-zig' yerine '-ßig' gelir → dreißig.",
+      t60: "Dikkat: 'sechs' sonundaki 's' düşer → sechzig.",
+      t70: "Dikkat: 'sieben' sonundaki 'en' düşer → siebzig.",
+      t66: "Dikkat: Birler 'sechs' tam kalır, onlar 'sechzig' ('s' düşer) → sechsundsechzig.",
+      t77: "Dikkat: Birler 'sieben' tam kalır, onlar 'siebzig' ('en' düşer) → siebenundsiebzig.",
+      t31: "Dikkat: 'eins' değil 'ein' ve '-zig' yerine '-ßig' kullanılır → einunddreißig.",
+      t61: "Dikkat: 'eins' değil 'ein' kullanılır ve 'sechzig'de 's' düşer → einundsechzig.",
+      t71: "Dikkat: 'eins' değil 'ein' kullanılır ve 'siebzig'de 'en' düşer → einundsiebzig.",
+      tx1: "Dikkat: Bileşik sayılarda 'eins' değil 'ein' kullanılır → {w}.",
+      t100: "Tek başına 'hundert' veya 'einhundert' şeklinde kullanılır."
+    },
+    en: {
+      label: 'EN · English', brandSub: 'German Number Wheel',
+      modeLearn: 'Learn', modeExam: 'Quiz', modePractice: 'Practice',
+      modeLearnTag: 'Learn Mode', modeExamTag: 'Quiz Mode',
+      themeTip: 'Theme', muteTip: 'Sound', fsTip: 'Fullscreen', fullscreen: 'Fullscreen',
+      hardNums: 'Tricky', errors: 'Mistakes', noRepeat: 'No Repeat',
+      remaining: 'Left', reset: 'Reset', time: 'Time', off: 'Off',
+      ones: 'Ones', tens: 'Tens', rule: 'Rule', ruleTip: 'Special rule / tip',
+      spin: 'Spin', reveal: 'Reveal', hide: 'Hide', listen: 'Listen',
+      noVoice: 'No Voice', noVoiceNote: 'No German (de-DE) voice installed.', ttsErr: 'Speech could not start.',
+      correct: 'Correct', wrong: 'Wrong', rate: 'Accuracy', history: 'History',
+      clear: 'Clear', emptyHist: 'No entries yet.',
+      subWrite: 'Write', subFind: 'Find Number',
+      writeHint: 'Type the number in German.', findHint: 'Click the matching number.',
+      writePh: 'Type in German...', check: 'Check', next: 'Next',
+      findAsk: 'Which number is this? Click on the grid.', yourAns: 'Yours', correctAns: 'Answer',
+      statusLearn: 'Tap a number on the grid.', statusLearnSel: 'Pick another number or use arrow keys.',
+      statusExam: 'Spin or press Space to start.', statusSpin: 'Spinning...',
+      statusLanded: 'Say it aloud, then reveal.', statusRevealed: 'Score it or spin again.',
+      statusFilter: 'Filter selected — spin now!', statusReset: 'Pool reset — ready to spin!',
+      statusNoErr: 'No mistakes marked yet.', statusDone: 'All done — please reset.',
+      arrow21: 'Ones first, then tens', arrow13: 'Ones first, then 10',
+      scPick: 'Pick number', scPrevNext: 'Prev/Next', scShowHide: 'Show/Hide',
+      scCheckNext: 'Check / Next', scClickNum: 'Click number on grid', dev: 'Developer',
+      t1: "Standalone is 'eins'; in compounds '-s' drops (e.g. 21 → einundzwanzig).",
+      t11: "Irregular: not 'einzehn' → elf.",
+      t12: "Irregular: not 'zweizehn' → zwölf.",
+      t16: "Note: trailing 's' in 'sechs' drops → sechzehn.",
+      t17: "Note: trailing 'en' in 'sieben' drops → siebzehn.",
+      t30: "Note: uses '-ßig' instead of '-zig' → dreißig.",
+      t60: "Note: trailing 's' in 'sechs' drops → sechzig.",
+      t70: "Note: trailing 'en' in 'sieben' drops → siebzig.",
+      t66: "Note: ones 'sechs' stays full, tens 'sechzig' drops 's' → sechsundsechzig.",
+      t77: "Note: ones 'sieben' stays full, tens 'siebzig' drops 'en' → siebenundsiebzig.",
+      t31: "Note: use 'ein' (not 'eins') and '-ßig' → einunddreißig.",
+      t61: "Note: use 'ein' and drop 's' in 'sechzig' → einundsechzig.",
+      t71: "Note: use 'ein' and drop 'en' in 'siebzig' → einundsiebzig.",
+      tx1: "Note: in compounds use 'ein', not 'eins' → {w}.",
+      t100: "Used as 'hundert' or 'einhundert'."
+    },
+    es: {
+      label: 'ES · Español', brandSub: 'Ruleta de números alemanes',
+      modeLearn: 'Aprender', modeExam: 'Examen', modePractice: 'Práctica',
+      modeLearnTag: 'Modo aprender', modeExamTag: 'Modo examen',
+      themeTip: 'Tema', muteTip: 'Sonido', fsTip: 'Pantalla completa', fullscreen: 'Pantalla completa',
+      hardNums: 'Difíciles', errors: 'Errores', noRepeat: 'Sin repetir',
+      remaining: 'Quedan', reset: 'Reiniciar', time: 'Tiempo', off: 'No',
+      ones: 'Unidades', tens: 'Decenas', rule: 'Regla', ruleTip: 'Regla especial',
+      spin: 'Girar', reveal: 'Mostrar', hide: 'Ocultar', listen: 'Escuchar',
+      noVoice: 'Sin voz', noVoiceNote: 'No hay voz alemana (de-DE).', ttsErr: 'Error de audio.',
+      correct: 'Correcto', wrong: 'Incorrecto', rate: 'Aciertos', history: 'Historial',
+      clear: 'Limpiar', emptyHist: 'Sin registros aún.',
+      subWrite: 'Escribir', subFind: 'Buscar número',
+      writeHint: 'Escribe el número en alemán.', findHint: 'Pulsa el número correcto.',
+      writePh: 'Escribir en alemán...', check: 'Comprobar', next: 'Siguiente',
+      findAsk: '¿Qué número es? Pulsa en la tabla.', yourAns: 'Tu respuesta', correctAns: 'Correcta',
+      statusLearn: 'Toca un número en la tabla.', statusLearnSel: 'Elige otro o usa las flechas.',
+      statusExam: 'Gira o pulsa Space para empezar.', statusSpin: 'Girando...',
+      statusLanded: 'Léelo en voz alta y luego muestra.', statusRevealed: 'Evalúa o gira de nuevo.',
+      statusFilter: 'Filtro listo — ¡gira!', statusReset: 'Reiniciado — ¡listo!',
+      statusNoErr: 'Aún no hay errores marcados.', statusDone: '¡Completado! Reinicia.',
+      arrow21: 'Primero unidades, luego decenas', arrow13: 'Primero unidades, luego 10',
+      scPick: 'Elegir número', scPrevNext: 'Anterior/Siguiente', scShowHide: 'Mostrar/Ocultar',
+      scCheckNext: 'Comprobar / Siguiente', scClickNum: 'Pulsa en la tabla', dev: 'Desarrollador',
+      t1: "Solo es 'eins'; en compuestos pierde '-s' (ej. 21 → einundzwanzig).",
+      t11: "Irregular: no 'einzehn' → elf.",
+      t12: "Irregular: no 'zweizehn' → zwölf.",
+      t16: "Ojo: 'sechs' pierde la 's' → sechzehn.",
+      t17: "Ojo: 'sieben' pierde 'en' → siebzehn.",
+      t30: "Ojo: lleva '-ßig' en vez de '-zig' → dreißig.",
+      t60: "Ojo: 'sechs' pierde la 's' → sechzig.",
+      t70: "Ojo: 'sieben' pierde 'en' → siebzig.",
+      t66: "Ojo: 'sechs' completo + 'sechzig' (sin 's') → sechsundsechzig.",
+      t77: "Ojo: 'sieben' completo + 'siebzig' (sin 'en') → siebenundsiebzig.",
+      t31: "Ojo: usa 'ein' y '-ßig' → einunddreißig.",
+      t61: "Ojo: usa 'ein' y 'sechzig' sin 's' → einundsechzig.",
+      t71: "Ojo: usa 'ein' y 'siebzig' sin 'en' → einundsiebzig.",
+      tx1: "Ojo: en compuestos se usa 'ein', no 'eins' → {w}.",
+      t100: "Se usa 'hundert' o 'einhundert'."
+    },
+    fr: {
+      label: 'FR · Français', brandSub: 'Roue des nombres allemands',
+      modeLearn: 'Apprendre', modeExam: 'Oral', modePractice: 'Exercice',
+      modeLearnTag: 'Mode apprendre', modeExamTag: 'Mode oral',
+      themeTip: 'Thème', muteTip: 'Son', fsTip: 'Plein écran', fullscreen: 'Plein écran',
+      hardNums: 'Difficiles', errors: 'Erreurs', noRepeat: 'Sans répétition',
+      remaining: 'Restant', reset: 'Réinitialiser', time: 'Temps', off: 'Arrêt',
+      ones: 'Unités', tens: 'Dizaines', rule: 'Règle', ruleTip: 'Règle spéciale',
+      spin: 'Tourner', reveal: 'Afficher', hide: 'Masquer', listen: 'Écouter',
+      noVoice: 'Pas de voix', noVoiceNote: 'Voix allemande (de-DE) absente.', ttsErr: 'Erreur vocale.',
+      correct: 'Juste', wrong: 'Faux', rate: 'Score', history: 'Historique',
+      clear: 'Effacer', emptyHist: 'Aucune entrée.',
+      subWrite: 'Écrire', subFind: 'Trouver',
+      writeHint: 'Écris le nombre en allemand.', findHint: 'Clique sur le bon nombre.',
+      writePh: 'Écrire en allemand...', check: 'Vérifier', next: 'Suivant',
+      findAsk: 'Quel nombre est-ce ?', yourAns: 'Réponse', correctAns: 'Correct',
+      statusLearn: 'Choisis un nombre.', statusLearnSel: 'Choisis-en un autre ou flèches.',
+      statusExam: 'Tourne ou appuie sur Space.', statusSpin: 'En cours...',
+      statusLanded: 'Lis à voix haute puis affiche.', statusRevealed: 'Évalue ou relance.',
+      statusFilter: 'Filtre prêt — tourne !', statusReset: 'Réinitialisé — prêt !',
+      statusNoErr: 'Aucune erreur marquée.', statusDone: 'Terminé — réinitialise.',
+      arrow21: "Unités d'abord, puis dizaines", arrow13: "Unités d'abord, puis 10",
+      scPick: 'Choisir', scPrevNext: 'Précédent/Suivant', scShowHide: 'Afficher/Masquer',
+      scCheckNext: 'Vérifier / Suivant', scClickNum: 'Cliquer sur la grille', dev: 'Développeur',
+      t1: "Seul : 'eins' ; composé : sans '-s' (ex. 21 → einundzwanzig).",
+      t11: "Irrégulier : pas 'einzehn' → elf.",
+      t12: "Irrégulier : pas 'zweizehn' → zwölf.",
+      t16: "Attention : 's' tombe dans 'sechs' → sechzehn.",
+      t17: "Attention : 'en' tombe dans 'sieben' → siebzehn.",
+      t30: "Attention : '-ßig' au lieu de '-zig' → dreißig.",
+      t60: "Attention : 's' tombe dans 'sechs' → sechzig.",
+      t70: "Attention : 'en' tombe dans 'sieben' → siebzig.",
+      t66: "Attention : 'sechs' entier + 'sechzig' → sechsundsechzig.",
+      t77: "Attention : 'sieben' entier + 'siebzig' → siebenundsiebzig.",
+      t31: "Attention : 'ein' (pas 'eins') et '-ßig' → einunddreißig.",
+      t61: "Attention : 'ein' et 'sechzig' sans 's' → einundsechzig.",
+      t71: "Attention : 'ein' et 'siebzig' sans 'en' → einundsiebzig.",
+      tx1: "Attention : 'ein', pas 'eins' dans les composés → {w}.",
+      t100: "On dit 'hundert' ou 'einhundert'."
+    },
+    ar: {
+      label: 'AR · العربية', brandSub: 'عجلة الأرقام الألمانية',
+      modeLearn: 'تعلّم', modeExam: 'اختبار', modePractice: 'تدريب',
+      modeLearnTag: 'وضع التعلّم', modeExamTag: 'وضع الاختبار',
+      themeTip: 'المظهر', muteTip: 'الصوت', fsTip: 'ملء الشاشة', fullscreen: 'ملء الشاشة',
+      hardNums: 'صعبة', errors: 'الأخطاء', noRepeat: 'دون تكرار',
+      remaining: 'المتبقي', reset: 'إعادة', time: 'الوقت', off: 'إيقاف',
+      ones: 'الآحاد', tens: 'العشرات', rule: 'قاعدة', ruleTip: 'قاعدة خاصة',
+      spin: 'تدوير', reveal: 'إظهار', hide: 'إخفاء', listen: 'استماع',
+      noVoice: 'لا صوت', noVoiceNote: 'لا يوجد صوت ألماني مثبت.', ttsErr: 'تعذر التشغيل الصوتي.',
+      correct: 'صحيح', wrong: 'خطأ', rate: 'النسبة', history: 'السجل',
+      clear: 'مسح', emptyHist: 'لا توجد سجلات بعد.',
+      subWrite: 'كتابة', subFind: 'ابحث عن الرقم',
+      writeHint: 'اكتب الرقم بالألمانية.', findHint: 'اختر الرقم الصحيح.',
+      writePh: 'اكتب بالألمانية...', check: 'تحقق', next: 'التالي',
+      findAsk: 'ما هذا الرقم؟ اضغط في الجدول.', yourAns: 'إجابتك', correctAns: 'الصحيح',
+      statusLearn: 'اضغط على رقم في الجدول.', statusLearnSel: 'اختر رقماً آخر أو الأسهم.',
+      statusExam: 'دوّر العجلة أو اضغط Space.', statusSpin: 'جاري التدوير...',
+      statusLanded: 'اقرأ بصوت عالٍ ثم أظهر الإجابة.', statusRevealed: 'قيّم أو دوّر مجدداً.',
+      statusFilter: 'تم التصفية — دوّر الآن!', statusReset: 'تمت الإعادة — جاهز!',
+      statusNoErr: 'لا توجد أخطاء مسجلة بعد.', statusDone: 'انتهت الأرقام — أعد التعيين.',
+      arrow21: 'الآحاد أولاً ثم العشرات', arrow13: 'الآحاد أولاً ثم 10',
+      scPick: 'اختر رقماً', scPrevNext: 'السابق/التالي', scShowHide: 'إظهار/إخفاء',
+      scCheckNext: 'تحقق / التالي', scClickNum: 'اضغط الرقم', dev: 'المطور',
+      t1: "منفرداً 'eins'؛ وفي المركبة يُحذف 's' (مثال: 21 → einundzwanzig).",
+      t11: "شاذ: ليس 'einzehn' ← elf.",
+      t12: "شاذ: ليس 'zweizehn' ← zwölf.",
+      t16: "تنبيه: يُحذف 's' من 'sechs' ← sechzehn.",
+      t17: "تنبيه: يُحذف 'en' من 'sieben' ← siebzehn.",
+      t30: "تنبيه: تُكتب '-ßig' بدلاً من '-zig' ← dreißig.",
+      t60: "تنبيه: يُحذف 's' من 'sechs' ← sechzig.",
+      t70: "تنبيه: يُحذف 'en' من 'sieben' ← siebzig.",
+      t66: "تنبيه: 'sechs' كاملة و'sechzig' دون 's' ← sechsundsechzig.",
+      t77: "تنبيه: 'sieben' كاملة و'siebzig' دون 'en' ← siebenundsiebzig.",
+      t31: "تنبيه: استخدم 'ein' و'-ßig' ← einunddreißig.",
+      t61: "تنبيه: 'ein' و'sechzig' دون 's' ← einundsechzig.",
+      t71: "تنبيه: 'ein' و'siebzig' دون 'en' ← einundsiebzig.",
+      tx1: "تنبيه: في الأعداد المركبة 'ein' وليس 'eins' ← {w}.",
+      t100: "تُستخدم 'hundert' أو 'einhundert'."
+    },
+    ru: {
+      label: 'RU · Русский', brandSub: 'Колесо немецких чисел',
+      modeLearn: 'Обучение', modeExam: 'Опрос', modePractice: 'Тренировка',
+      modeLearnTag: 'Режим обучения', modeExamTag: 'Режим опроса',
+      themeTip: 'Тема', muteTip: 'Звук', fsTip: 'Полный экран', fullscreen: 'Полный экран',
+      hardNums: 'Сложные', errors: 'Ошибки', noRepeat: 'Без повторов',
+      remaining: 'Осталось', reset: 'Сброс', time: 'Время', off: 'Выкл',
+      ones: 'Единицы', tens: 'Десятки', rule: 'Правило', ruleTip: 'Особое правило',
+      spin: 'Крутить', reveal: 'Показать', hide: 'Скрыть', listen: 'Слушать',
+      noVoice: 'Нет голоса', noVoiceNote: 'Немецкий голос (de-DE) не найден.', ttsErr: 'Ошибка озвучки.',
+      correct: 'Верно', wrong: 'Неверно', rate: 'Точность', history: 'История',
+      clear: 'Очистить', emptyHist: 'Записей пока нет.',
+      subWrite: 'Письмо', subFind: 'Найди число',
+      writeHint: 'Напишите число по-немецки.', findHint: 'Нажмите верное число.',
+      writePh: 'По-немецки...', check: 'Проверить', next: 'Далее',
+      findAsk: 'Какое это число? Выберите.', yourAns: 'Ваш ответ', correctAns: 'Верно',
+      statusLearn: 'Выберите число в таблице.', statusLearnSel: 'Выберите другое или стрелки.',
+      statusExam: 'Крутите или нажмите Space.', statusSpin: 'Вращается...',
+      statusLanded: 'Прочитайте вслух и откройте.', statusRevealed: 'Оцените или крутите снова.',
+      statusFilter: 'Фильтр выбран — крутите!', statusReset: 'Сброшено — готово!',
+      statusNoErr: 'Ошибок пока нет.', statusDone: 'Всё пройдено — сбросьте.',
+      arrow21: 'Сначала единицы, потом десятки', arrow13: 'Сначала единицы, потом 10',
+      scPick: 'Выбор числа', scPrevNext: 'Назад/Вперёд', scShowHide: 'Показать/Скрыть',
+      scCheckNext: 'Проверить / Далее', scClickNum: 'Нажмите в таблице', dev: 'Разработчик',
+      t1: "Отдельно 'eins'; в составных '-s' уходит (21 → einundzwanzig).",
+      t11: "Исключение: не 'einzehn' → elf.",
+      t12: "Исключение: не 'zweizehn' → zwölf.",
+      t16: "Внимание: в 'sechs' уходит 's' → sechzehn.",
+      t17: "Внимание: в 'sieben' уходит 'en' → siebzehn.",
+      t30: "Внимание: '-ßig' вместо '-zig' → dreißig.",
+      t60: "Внимание: в 'sechs' уходит 's' → sechzig.",
+      t70: "Внимание: в 'sieben' уходит 'en' → siebzig.",
+      t66: "Внимание: 'sechs' полностью + 'sechzig' → sechsundsechzig.",
+      t77: "Внимание: 'sieben' полностью + 'siebzig' → siebenundsiebzig.",
+      t31: "Внимание: 'ein' и '-ßig' → einunddreißig.",
+      t61: "Внимание: 'ein' и 'sechzig' без 's' → einundsechzig.",
+      t71: "Внимание: 'ein' и 'siebzig' без 'en' → einundsiebzig.",
+      tx1: "Внимание: в составных 'ein', не 'eins' → {w}.",
+      t100: "Говорят 'hundert' или 'einhundert'."
+    },
+    uk: {
+      label: 'UK · Українська', brandSub: 'Колесо німецьких чисел',
+      modeLearn: 'Навчання', modeExam: 'Опитування', modePractice: 'Практика',
+      modeLearnTag: 'Режим навчання', modeExamTag: 'Режим опитування',
+      themeTip: 'Тема', muteTip: 'Звук', fsTip: 'Повний екран', fullscreen: 'Повний екран',
+      hardNums: 'Складні', errors: 'Помилки', noRepeat: 'Без повторів',
+      remaining: 'Залишилось', reset: 'Скинути', time: 'Час', off: 'Вимк',
+      ones: 'Одиниці', tens: 'Десятки', rule: 'Правило', ruleTip: 'Особливе правило',
+      spin: 'Крутити', reveal: 'Показати', hide: 'Сховати', listen: 'Слухати',
+      noVoice: 'Немає голосу', noVoiceNote: 'Німецький голос (de-DE) не знайдено.', ttsErr: 'Помилка озвучення.',
+      correct: 'Правильно', wrong: 'Помилка', rate: 'Точність', history: 'Історія',
+      clear: 'Очистити', emptyHist: 'Записів поки немає.',
+      subWrite: 'Письмо', subFind: 'Знайди число',
+      writeHint: 'Напишіть число німецькою.', findHint: 'Натисніть правильне число.',
+      writePh: 'Німецькою...', check: 'Перевірити', next: 'Далі',
+      findAsk: 'Яке це число? Оберіть.', yourAns: 'Ваша відповідь', correctAns: 'Правильно',
+      statusLearn: 'Торкніться числа в таблиці.', statusLearnSel: 'Оберіть інше або стрілки.',
+      statusExam: 'Крутіть або натисніть Space.', statusSpin: 'Обертається...',
+      statusLanded: 'Прочитайте вголос і відкрийте.', statusRevealed: 'Оцініть або крутіть знову.',
+      statusFilter: 'Фільтр обрано — крутіть!', statusReset: 'Скинуто — готово!',
+      statusNoErr: 'Помилок поки немає.', statusDone: 'Усе пройдено — скиньте.',
+      arrow21: 'Спочатку одиниці, потім десятки', arrow13: 'Спочатку одиниці, потім 10',
+      scPick: 'Вибір числа', scPrevNext: 'Назад/Далі', scShowHide: 'Показати/Сховати',
+      scCheckNext: 'Перевірити / Далі', scClickNum: 'Натисніть у таблиці', dev: 'Розробник',
+      t1: "Окремо 'eins'; у складених '-s' зникає (21 → einundzwanzig).",
+      t11: "Виняток: не 'einzehn' → elf.",
+      t12: "Виняток: не 'zweizehn' → zwölf.",
+      t16: "Увага: у 'sechs' зникає 's' → sechzehn.",
+      t17: "Увага: у 'sieben' зникає 'en' → siebzehn.",
+      t30: "Увага: '-ßig' замість '-zig' → dreißig.",
+      t60: "Увага: у 'sechs' зникає 's' → sechzig.",
+      t70: "Увага: у 'sieben' зникає 'en' → siebzig.",
+      t66: "Увага: 'sechs' повне + 'sechzig' → sechsundsechzig.",
+      t77: "Увага: 'sieben' повне + 'siebzig' → siebenundsiebzig.",
+      t31: "Увага: 'ein' та '-ßig' → einunddreißig.",
+      t61: "Увага: 'ein' і 'sechzig' без 's' → einundsechzig.",
+      t71: "Увага: 'ein' і 'siebzig' без 'en' → einundsiebzig.",
+      tx1: "Увага: у складених 'ein', не 'eins' → {w}.",
+      t100: "Кажуть 'hundert' або 'einhundert'."
+    },
+    pl: {
+      label: 'PL · Polski', brandSub: 'Koło liczb niemieckich',
+      modeLearn: 'Nauka', modeExam: 'Test', modePractice: 'Ćwiczenia',
+      modeLearnTag: 'Tryb nauki', modeExamTag: 'Tryb testu',
+      themeTip: 'Motyw', muteTip: 'Dźwięk', fsTip: 'Pełny ekran', fullscreen: 'Pełny ekran',
+      hardNums: 'Trudne', errors: 'Błędy', noRepeat: 'Bez powtórek',
+      remaining: 'Zostało', reset: 'Resetuj', time: 'Czas', off: 'Wył.',
+      ones: 'Jedności', tens: 'Dziesiątki', rule: 'Reguła', ruleTip: 'Wyjątek / reguła',
+      spin: 'Kręć', reveal: 'Pokaż', hide: 'Ukryj', listen: 'Słuchaj',
+      noVoice: 'Brak głosu', noVoiceNote: 'Brak głosu de-DE.', ttsErr: 'Błąd mowy.',
+      correct: 'Dobrze', wrong: 'Źle', rate: 'Wynik', history: 'Historia',
+      clear: 'Wyczyść', emptyHist: 'Brak wpisów.',
+      subWrite: 'Pisanie', subFind: 'Znajdź liczbę',
+      writeHint: 'Wpisz liczbę po niemiecku.', findHint: 'Kliknij właściwą liczbę.',
+      writePh: 'Po niemiecku...', check: 'Sprawdź', next: 'Dalej',
+      findAsk: 'Jaka to liczba?', yourAns: 'Twoja odp.', correctAns: 'Poprawna',
+      statusLearn: 'Dotknij liczby w tabeli.', statusLearnSel: 'Wybierz inną lub strzałki.',
+      statusExam: 'Kręć lub naciśnij Space.', statusSpin: 'Kręci się...',
+      statusLanded: 'Przeczytaj i pokaż wynik.', statusRevealed: 'Oceń lub kręć ponownie.',
+      statusFilter: 'Filtr wybrany — kręć!', statusReset: 'Zresetowano — gotowe!',
+      statusNoErr: 'Brak błędów.', statusDone: 'Koniec — zresetuj.',
+      arrow21: 'Najpierw jedności, potem dziesiątki', arrow13: 'Najpierw jedności, potem 10',
+      scPick: 'Wybierz', scPrevNext: 'Poprz./Nast.', scShowHide: 'Pokaż/Ukryj',
+      scCheckNext: 'Sprawdź / Dalej', scClickNum: 'Kliknij w tabeli', dev: 'Autor',
+      t1: "Samo 'eins'; w złożonych bez '-s' (21 → einundzwanzig).",
+      t11: "Wyjątek: nie 'einzehn' → elf.",
+      t12: "Wyjątek: nie 'zweizehn' → zwölf.",
+      t16: "Uwaga: znika 's' z 'sechs' → sechzehn.",
+      t17: "Uwaga: znika 'en' z 'sieben' → siebzehn.",
+      t30: "Uwaga: '-ßig' zamiast '-zig' → dreißig.",
+      t60: "Uwaga: znika 's' z 'sechs' → sechzig.",
+      t70: "Uwaga: znika 'en' z 'sieben' → siebzig.",
+      t66: "Uwaga: pełne 'sechs' + 'sechzig' → sechsundsechzig.",
+      t77: "Uwaga: pełne 'sieben' + 'siebzig' → siebenundsiebzig.",
+      t31: "Uwaga: 'ein' i '-ßig' → einunddreißig.",
+      t61: "Uwaga: 'ein' i 'sechzig' bez 's' → einundsechzig.",
+      t71: "Uwaga: 'ein' i 'siebzig' bez 'en' → einundsiebzig.",
+      tx1: "Uwaga: w złożonych 'ein', nie 'eins' → {w}.",
+      t100: "Używa się 'hundert' lub 'einhundert'."
+    },
+    it: {
+      label: 'IT · Italiano', brandSub: 'Ruota dei numeri tedeschi',
+      modeLearn: 'Impara', modeExam: 'Esame', modePractice: 'Esercizio',
+      modeLearnTag: 'Modalità impara', modeExamTag: 'Modalità esame',
+      themeTip: 'Tema', muteTip: 'Audio', fsTip: 'Schermo intero', fullscreen: 'Schermo intero',
+      hardNums: 'Difficili', errors: 'Errori', noRepeat: 'Senza ripetere',
+      remaining: 'Restano', reset: 'Azzera', time: 'Tempo', off: 'Off',
+      ones: 'Unità', tens: 'Decine', rule: 'Regola', ruleTip: 'Regola speciale',
+      spin: 'Gira', reveal: 'Mostra', hide: 'Nascondi', listen: 'Ascolta',
+      noVoice: 'Nessuna voce', noVoiceNote: 'Voce tedesca (de-DE) assente.', ttsErr: 'Errore voce.',
+      correct: 'Giusto', wrong: 'Sbagliato', rate: 'Media', history: 'Storico',
+      clear: 'Pulisci', emptyHist: 'Nessuna voce.',
+      subWrite: 'Scrivi', subFind: 'Trova numero',
+      writeHint: 'Scrivi il numero in tedesco.', findHint: 'Clicca il numero corretto.',
+      writePh: 'In tedesco...', check: 'Controlla', next: 'Avanti',
+      findAsk: 'Quale numero è?', yourAns: 'La tua', correctAns: 'Giusta',
+      statusLearn: 'Tocca un numero nella tabella.', statusLearnSel: 'Scegline un altro o frecce.',
+      statusExam: 'Gira o premi Space.', statusSpin: 'Sta girando...',
+      statusLanded: 'Leggi ad alta voce e mostra.', statusRevealed: 'Valuta o gira ancora.',
+      statusFilter: 'Filtro attivo — gira!', statusReset: 'Azzerato — pronto!',
+      statusNoErr: 'Nessun errore segnato.', statusDone: 'Finito — azzera.',
+      arrow21: 'Prima unità, poi decine', arrow13: 'Prima unità, poi 10',
+      scPick: 'Scegli', scPrevNext: 'Prec./Succ.', scShowHide: 'Mostra/Nascondi',
+      scCheckNext: 'Controlla / Avanti', scClickNum: 'Clicca in tabella', dev: 'Sviluppatore',
+      t1: "Da solo 'eins'; nei composti senza '-s' (21 → einundzwanzig).",
+      t11: "Irregolare: non 'einzehn' → elf.",
+      t12: "Irregolare: non 'zweizehn' → zwölf.",
+      t16: "Nota: cade la 's' di 'sechs' → sechzehn.",
+      t17: "Nota: cade 'en' di 'sieben' → siebzehn.",
+      t30: "Nota: '-ßig' invece di '-zig' → dreißig.",
+      t60: "Nota: cade la 's' di 'sechs' → sechzig.",
+      t70: "Nota: cade 'en' di 'sieben' → siebzig.",
+      t66: "Nota: 'sechs' intero + 'sechzig' → sechsundsechzig.",
+      t77: "Nota: 'sieben' intero + 'siebzig' → siebenundsiebzig.",
+      t31: "Nota: 'ein' e '-ßig' → einunddreißig.",
+      t61: "Nota: 'ein' e 'sechzig' senza 's' → einundsechzig.",
+      t71: "Nota: 'ein' e 'siebzig' senza 'en' → einundsiebzig.",
+      tx1: "Nota: nei composti si usa 'ein', non 'eins' → {w}.",
+      t100: "Si usa 'hundert' o 'einhundert'."
+    },
+    pt: {
+      label: 'PT · Português', brandSub: 'Roleta de números alemães',
+      modeLearn: 'Aprender', modeExam: 'Prova', modePractice: 'Prática',
+      modeLearnTag: 'Modo aprender', modeExamTag: 'Modo prova',
+      themeTip: 'Tema', muteTip: 'Som', fsTip: 'Tela cheia', fullscreen: 'Tela cheia',
+      hardNums: 'Difíceis', errors: 'Erros', noRepeat: 'Sem repetir',
+      remaining: 'Restam', reset: 'Reiniciar', time: 'Tempo', off: 'Desl.',
+      ones: 'Unidades', tens: 'Dezenas', rule: 'Regra', ruleTip: 'Regra especial',
+      spin: 'Girar', reveal: 'Mostrar', hide: 'Ocultar', listen: 'Ouvir',
+      noVoice: 'Sem voz', noVoiceNote: 'Voz alemã (de-DE) ausente.', ttsErr: 'Erro de voz.',
+      correct: 'Certo', wrong: 'Errado', rate: 'Acertos', history: 'Histórico',
+      clear: 'Limpar', emptyHist: 'Sem registros ainda.',
+      subWrite: 'Escrever', subFind: 'Achar número',
+      writeHint: 'Escreva o número em alemão.', findHint: 'Clique no número certo.',
+      writePh: 'Em alemão...', check: 'Verificar', next: 'Próximo',
+      findAsk: 'Que número é este?', yourAns: 'Sua resp.', correctAns: 'Correta',
+      statusLearn: 'Toque num número na tabela.', statusLearnSel: 'Escolha outro ou setas.',
+      statusExam: 'Gire ou aperte Space.', statusSpin: 'Girando...',
+      statusLanded: 'Leia em voz alta e revele.', statusRevealed: 'Avalie ou gire de novo.',
+      statusFilter: 'Filtro ativo — gire!', statusReset: 'Reiniciado — pronto!',
+      statusNoErr: 'Nenhum erro marcado.', statusDone: 'Tudo pronto — reinicie.',
+      arrow21: 'Unidades primeiro, depois dezenas', arrow13: 'Unidades primeiro, depois 10',
+      scPick: 'Escolher', scPrevNext: 'Ant./Próx.', scShowHide: 'Mostrar/Ocultar',
+      scCheckNext: 'Verificar / Próx.', scClickNum: 'Clique na tabela', dev: 'Desenvolvedor',
+      t1: "Sozinho é 'eins'; nos compostos perde '-s' (21 → einundzwanzig).",
+      t11: "Irregular: não 'einzehn' → elf.",
+      t12: "Irregular: não 'zweizehn' → zwölf.",
+      t16: "Atenção: 's' cai em 'sechs' → sechzehn.",
+      t17: "Atenção: 'en' cai em 'sieben' → siebzehn.",
+      t30: "Atenção: usa '-ßig' em vez de '-zig' → dreißig.",
+      t60: "Atenção: 's' cai em 'sechs' → sechzig.",
+      t70: "Atenção: 'en' cai em 'sieben' → siebzig.",
+      t66: "Atenção: 'sechs' inteiro + 'sechzig' → sechsundsechzig.",
+      t77: "Atenção: 'sieben' inteiro + 'siebzig' → siebenundsiebzig.",
+      t31: "Atenção: use 'ein' e '-ßig' → einunddreißig.",
+      t61: "Atenção: 'ein' e 'sechzig' sem 's' → einundsechzig.",
+      t71: "Atenção: 'ein' e 'siebzig' sem 'en' → einundsiebzig.",
+      tx1: "Atenção: nos compostos use 'ein', não 'eins' → {w}.",
+      t100: "Usa-se 'hundert' ou 'einhundert'."
+    },
+    zh: {
+      label: 'ZH · 中文', brandSub: '德语数字转盘',
+      modeLearn: '学习', modeExam: '测验', modePractice: '练习',
+      modeLearnTag: '学习模式', modeExamTag: '测验模式',
+      themeTip: '主题', muteTip: '声音', fsTip: '全屏', fullscreen: '全屏',
+      hardNums: '难点', errors: '错题', noRepeat: '不重复',
+      remaining: '剩余', reset: '重置', time: '计时', off: '关',
+      ones: '个位', tens: '十位', rule: '规则', ruleTip: '特殊规则',
+      spin: '旋转', reveal: '显示', hide: '隐藏', listen: '朗读',
+      noVoice: '无语音', noVoiceNote: '未安装德语(de-DE)语音。', ttsErr: '语音播放失败。',
+      correct: '正确', wrong: '错误', rate: '正确率', history: '记录',
+      clear: '清空', emptyHist: '暂无记录。',
+      subWrite: '拼写', subFind: '找数字',
+      writeHint: '用德语输入该数字。', findHint: '点击正确的数字。',
+      writePh: '输入德语...', check: '检查', next: '下一个',
+      findAsk: '这是哪个数字？点击表格。', yourAns: '你的答案', correctAns: '正确答案',
+      statusLearn: '点击表格中的数字。', statusLearnSel: '选择其他数字或用方向键。',
+      statusExam: '点击旋转或按 Space 开始。', statusSpin: '旋转中...',
+      statusLanded: '先读出再显示答案。', statusRevealed: '评分或再次旋转。',
+      statusFilter: '已选筛选 — 开始旋转！', statusReset: '已重置 — 可开始！',
+      statusNoErr: '暂无标记的错题。', statusDone: '已全部完成，请重置。',
+      arrow21: '先个位，后十位', arrow13: '先个位，后 10',
+      scPick: '选数字', scPrevNext: '上/下一个', scShowHide: '显示/隐藏',
+      scCheckNext: '检查 / 下一个', scClickNum: '点击表格数字', dev: '开发者',
+      t1: "单独为 'eins'；复合词去掉 '-s'（例：21 → einundzwanzig）。",
+      t11: "不规则：不是 'einzehn' → elf。",
+      t12: "不规则：不是 'zweizehn' → zwölf。",
+      t16: "注意：'sechs' 去掉 's' → sechzehn。",
+      t17: "注意：'sieben' 去掉 'en' → siebzehn。",
+      t30: "注意：使用 '-ßig' 而非 '-zig' → dreißig。",
+      t60: "注意：'sechs' 去掉 's' → sechzig。",
+      t70: "注意：'sieben' 去掉 'en' → siebzig。",
+      t66: "注意：个位保留 'sechs'，十位 'sechzig' → sechsundsechzig。",
+      t77: "注意：个位保留 'sieben'，十位 'siebzig' → siebenundsiebzig。",
+      t31: "注意：用 'ein' 且用 '-ßig' → einunddreißig。",
+      t61: "注意：用 'ein' 且 'sechzig' 去 's' → einundsechzig。",
+      t71: "注意：用 'ein' 且 'siebzig' 去 'en' → einundsiebzig。",
+      tx1: "注意：复合词用 'ein' 而非 'eins' → {w}。",
+      t100: "可写作 'hundert' 或 'einhundert'。"
+    },
+    hi: {
+      label: 'HI · हिन्दी', brandSub: 'जर्मन संख्या चक्र',
+      modeLearn: 'सीखें', modeExam: 'परीक्षा', modePractice: 'अभ्यास',
+      modeLearnTag: 'सीखने का मोड', modeExamTag: 'परीक्षा मोड',
+      themeTip: 'थीम', muteTip: 'ध्वनि', fsTip: 'पूर्ण स्क्रीन', fullscreen: 'पूर्ण स्क्रीन',
+      hardNums: 'कठिन', errors: 'गलतियाँ', noRepeat: 'बिना दोहराव',
+      remaining: 'शेष', reset: 'रीसेट', time: 'समय', off: 'बंद',
+      ones: 'इकाई', tens: 'दहाई', rule: 'नियम', ruleTip: 'विशेष नियम',
+      spin: 'घुमाएँ', reveal: 'दिखाएँ', hide: 'छिपाएँ', listen: 'सुनें',
+      noVoice: 'आवाज़ नहीं', noVoiceNote: 'जर्मन (de-DE) आवाज़ उपलब्ध नहीं।', ttsErr: 'आवाज़ चालू नहीं हुई।',
+      correct: 'सही', wrong: 'गलत', rate: 'सटीकता', history: 'इतिहास',
+      clear: 'साफ़ करें', emptyHist: 'अभी कोई प्रविष्टि नहीं।',
+      subWrite: 'लिखें', subFind: 'संख्या खोजें',
+      writeHint: 'संख्या जर्मन में लिखें।', findHint: 'सही संख्या चुनें।',
+      writePh: 'जर्मन में लिखें...', check: 'जाँचें', next: 'अगला',
+      findAsk: 'यह कौन-सी संख्या है?', yourAns: 'आपका उत्तर', correctAns: 'सही उत्तर',
+      statusLearn: 'तालिका में कोई संख्या चुनें।', statusLearnSel: 'अन्य चुनें या तीर कुंजी दबाएँ।',
+      statusExam: 'घुमाएँ या Space दबाएँ।', statusSpin: 'घूम रहा है...',
+      statusLanded: 'ज़ोर से पढ़ें, फिर दिखाएँ।', statusRevealed: 'अंक दें या फिर घुमाएँ।',
+      statusFilter: 'फ़िल्टर चुना — घुमाएँ!', statusReset: 'रीसेट हो गया — तैयार!',
+      statusNoErr: 'अभी कोई गलती चिह्नित नहीं।', statusDone: 'सब पूरा — रीसेट करें।',
+      arrow21: 'पहले इकाई, फिर दहाई', arrow13: 'पहले इकाई, फिर 10',
+      scPick: 'संख्या चुनें', scPrevNext: 'पिछला/अगला', scShowHide: 'दिखाएँ/छिपाएँ',
+      scCheckNext: 'जाँचें / अगला', scClickNum: 'तालिका में क्लिक करें', dev: 'डेवलपर',
+      t1: "अकेले 'eins'; संयुक्त संख्याओं में '-s' हटता है (21 → einundzwanzig)।",
+      t11: "अनियमित: 'einzehn' नहीं → elf।",
+      t12: "अनियमित: 'zweizehn' नहीं → zwölf।",
+      t16: "ध्यान दें: 'sechs' से 's' हटता है → sechzehn।",
+      t17: "ध्यान दें: 'sieben' से 'en' हटता है → siebzehn।",
+      t30: "ध्यान दें: '-zig' की जगह '-ßig' → dreißig।",
+      t60: "ध्यान दें: 'sechs' से 's' हटता है → sechzig।",
+      t70: "ध्यान दें: 'sieben' से 'en' हटता है → siebzig।",
+      t66: "ध्यान दें: पूरा 'sechs' + 'sechzig' → sechsundsechzig।",
+      t77: "ध्यान दें: पूरा 'sieben' + 'siebzig' → siebenundsiebzig।",
+      t31: "ध्यान दें: 'ein' और '-ßig' → einunddreißig।",
+      t61: "ध्यान दें: 'ein' और 'sechzig' → einundsechzig।",
+      t71: "ध्यान दें: 'ein' और 'siebzig' → einundsiebzig।",
+      tx1: "ध्यान दें: संयुक्त में 'eins' नहीं, 'ein' → {w}।",
+      t100: "'hundert' या 'einhundert' दोनों सही हैं।"
+    },
+    ja: {
+      label: 'JA · 日本語', brandSub: 'ドイツ語数字ルーレット',
+      modeLearn: '学習', modeExam: 'テスト', modePractice: '練習',
+      modeLearnTag: '学習モード', modeExamTag: 'テストモード',
+      themeTip: 'テーマ', muteTip: '音声', fsTip: '全画面', fullscreen: '全画面',
+      hardNums: '難問', errors: 'ミス', noRepeat: '重複なし',
+      remaining: '残り', reset: 'リセット', time: '時間', off: 'オフ',
+      ones: '一の位', tens: '十の位', rule: '規則', ruleTip: '特別な規則',
+      spin: '回す', reveal: '表示', hide: '隠す', listen: '再生',
+      noVoice: '音声なし', noVoiceNote: 'ドイツ語音声(de-DE)がありません。', ttsErr: '再生に失敗しました。',
+      correct: '正解', wrong: '不正解', rate: '正答率', history: '履歴',
+      clear: '消去', emptyHist: 'まだ記録がありません。',
+      subWrite: '入力', subFind: '数字探し',
+      writeHint: 'ドイツ語で入力してください。', findHint: '正しい数字を選んでください。',
+      writePh: 'ドイツ語で入力...', check: '確認', next: '次へ',
+      findAsk: 'これはどの数字ですか？', yourAns: '回答', correctAns: '正解',
+      statusLearn: '表の数字をタップしてください。', statusLearnSel: '別の数字か矢印キーを選択。',
+      statusExam: '回すか Space を押してください。', statusSpin: '回転中...',
+      statusLanded: '声に出してから表示。', statusRevealed: '採点するかもう一度回す。',
+      statusFilter: '選択完了 — 回してください！', statusReset: 'リセット完了！',
+      statusNoErr: 'ミスはまだありません。', statusDone: '完了しました。リセットしてください。',
+      arrow21: '先に一の位、次に十の位', arrow13: '先に一の位、次に10',
+      scPick: '選択', scPrevNext: '前/次', scShowHide: '表示/非表示',
+      scCheckNext: '確認 / 次へ', scClickNum: '表をクリック', dev: '開発者',
+      t1: "単独は 'eins'、合成数は '-s' を省略（例：21 → einundzwanzig）。",
+      t11: "不規則：'einzehn' ではなく elf。",
+      t12: "不規則：'zweizehn' ではなく zwölf。",
+      t16: "注意：'sechs' の 's' が脱落 → sechzehn。",
+      t17: "注意：'sieben' の 'en' が脱落 → siebzehn。",
+      t30: "注意：'-zig' ではなく '-ßig' → dreißig。",
+      t60: "注意：'sechs' の 's' が脱落 → sechzig。",
+      t70: "注意：'sieben' の 'en' が脱落 → siebzig。",
+      t66: "注意：一の位は 'sechs'、十の位は 'sechzig' → sechsundsechzig。",
+      t77: "注意：一の位は 'sieben'、十の位は 'siebzig' → siebenundsiebzig。",
+      t31: "注意：'ein' と '-ßig' → einunddreißig。",
+      t61: "注意：'ein' と 'sechzig' → einundsechzig。",
+      t71: "注意：'ein' と 'siebzig' → einundsiebzig。",
+      tx1: "注意：合成数は 'eins' ではなく 'ein' → {w}。",
+      t100: "'hundert' または 'einhundert' と表記します。"
+    },
+    ko: {
+      label: 'KO · 한국어', brandSub: '독일어 숫자 룰렛',
+      modeLearn: '학습', modeExam: '퀴즈', modePractice: '연습',
+      modeLearnTag: '학습 모드', modeExamTag: '퀴즈 모드',
+      themeTip: '테마', muteTip: '소리', fsTip: '전체 화면', fullscreen: '전체 화면',
+      hardNums: '어려운 수', errors: '오답', noRepeat: '중복 없음',
+      remaining: '남음', reset: '초기화', time: '시간', off: '끄기',
+      ones: '일의 자리', tens: '십의 자리', rule: '규칙', ruleTip: '특별 규칙',
+      spin: '돌리기', reveal: '보기', hide: '숨기기', listen: '듣기',
+      noVoice: '음성 없음', noVoiceNote: '독일어(de-DE) 음성이 없습니다.', ttsErr: '재생 실패.',
+      correct: '정답', wrong: '오답', rate: '정답률', history: '기록',
+      clear: '지우기', emptyHist: '아직 기록이 없습니다.',
+      subWrite: '쓰기', subFind: '숫자 찾기',
+      writeHint: '독일어로 숫자를 입력하세요.', findHint: '맞는 숫자를 클릭하세요.',
+      writePh: '독일어로 입력...', check: '확인', next: '다음',
+      findAsk: '어떤 숫자인가요?', yourAns: '입력값', correctAns: '정답',
+      statusLearn: '표에서 숫자를 선택하세요.', statusLearnSel: '다른 숫자 또는 화살표 키.',
+      statusExam: '돌리거나 Space를 누르세요.', statusSpin: '돌아가는 중...',
+      statusLanded: '소리 내어 읽고 확인하세요.', statusRevealed: '채점하거나 다시 돌리세요.',
+      statusFilter: '필터 선택됨 — 돌리세요!', statusReset: '초기화 완료!',
+      statusNoErr: '표시된 오답이 없습니다.', statusDone: '완료! 초기화하세요.',
+      arrow21: '일의 자리 먼저, 다음 십의 자리', arrow13: '일의 자리 먼저, 다음 10',
+      scPick: '선택', scPrevNext: '이전/다음', scShowHide: '보기/숨기기',
+      scCheckNext: '확인 / 다음', scClickNum: '표에서 클릭', dev: '개발자',
+      t1: "단독은 'eins', 합성어는 '-s' 탈락 (예: 21 → einundzwanzig).",
+      t11: "불규칙: 'einzehn' 아님 → elf.",
+      t12: "불규칙: 'zweizehn' 아님 → zwölf.",
+      t16: "주의: 'sechs'의 's' 탈락 → sechzehn.",
+      t17: "주의: 'sieben'의 'en' 탈락 → siebzehn.",
+      t30: "주의: '-zig' 대신 '-ßig' → dreißig.",
+      t60: "주의: 'sechs'의 's' 탈락 → sechzig.",
+      t70: "주의: 'sieben'의 'en' 탈락 → siebzig.",
+      t66: "주의: 'sechs' 유지 + 'sechzig' → sechsundsechzig.",
+      t77: "주의: 'sieben' 유지 + 'siebzig' → siebenundsiebzig.",
+      t31: "주의: 'ein' + '-ßig' → einunddreißig.",
+      t61: "주의: 'ein' + 'sechzig' → einundsechzig.",
+      t71: "주의: 'ein' + 'siebzig' → einundsiebzig.",
+      tx1: "주의: 합성어는 'eins' 대신 'ein' → {w}.",
+      t100: "'hundert' 또는 'einhundert' 사용."
+    },
+    nl: {
+      label: 'NL · Nederlands', brandSub: 'Duits getallenrad',
+      modeLearn: 'Leren', modeExam: 'Toets', modePractice: 'Oefenen',
+      modeLearnTag: 'Leermodus', modeExamTag: 'Toetsmodus',
+      themeTip: 'Thema', muteTip: 'Geluid', fsTip: 'Volledig scherm', fullscreen: 'Volledig scherm',
+      hardNums: 'Lastige', errors: 'Fouten', noRepeat: 'Geen herhaling',
+      remaining: 'Over', reset: 'Reset', time: 'Tijd', off: 'Uit',
+      ones: 'Eentallen', tens: 'Tientallen', rule: 'Regel', ruleTip: 'Speciale regel',
+      spin: 'Draai', reveal: 'Toon', hide: 'Verberg', listen: 'Luister',
+      noVoice: 'Geen stem', noVoiceNote: 'Geen Duitse (de-DE) stem.', ttsErr: 'Spraak mislukt.',
+      correct: 'Goed', wrong: 'Fout', rate: 'Score', history: 'Geschiedenis',
+      clear: 'Wis', emptyHist: 'Nog geen resultaten.',
+      subWrite: 'Schrijven', subFind: 'Zoek getal',
+      writeHint: 'Typ het getal in het Duits.', findHint: 'Klik op het juiste getal.',
+      writePh: 'In het Duits...', check: 'Controleer', next: 'Volgende',
+      findAsk: 'Welk getal is dit?', yourAns: 'Jouw antw.', correctAns: 'Goed',
+      statusLearn: 'Tik op een getal.', statusLearnSel: 'Kies een ander of pijltjes.',
+      statusExam: 'Draai of druk op Space.', statusSpin: 'Draait...',
+      statusLanded: 'Lees hardop voor en toon.', statusRevealed: 'Beoordeel of draai opnieuw.',
+      statusFilter: 'Filter gekozen — draai!', statusReset: 'Gereset — klaar!',
+      statusNoErr: 'Nog geen fouten.', statusDone: 'Klaar — reset.',
+      arrow21: 'Eerst eentallen, dan tientallen', arrow13: 'Eerst eentallen, dan 10',
+      scPick: 'Kies getal', scPrevNext: 'Vorige/Volgende', scShowHide: 'Toon/Verberg',
+      scCheckNext: 'Controleer / Volgende', scClickNum: 'Klik in tabel', dev: 'Ontwikkelaar',
+      t1: "Los: 'eins'; samengesteld zonder '-s' (21 → einundzwanzig).",
+      t11: "Onregelmatig: geen 'einzehn' → elf.",
+      t12: "Onregelmatig: geen 'zweizehn' → zwölf.",
+      t16: "Let op: 's' valt weg in 'sechs' → sechzehn.",
+      t17: "Let op: 'en' valt weg in 'sieben' → siebzehn.",
+      t30: "Let op: '-ßig' i.p.v. '-zig' → dreißig.",
+      t60: "Let op: 's' valt weg in 'sechs' → sechzig.",
+      t70: "Let op: 'en' valt weg in 'sieben' → siebzig.",
+      t66: "Let op: 'sechs' heel + 'sechzig' → sechsundsechzig.",
+      t77: "Let op: 'sieben' heel + 'siebzig' → siebenundsiebzig.",
+      t31: "Let op: 'ein' en '-ßig' → einunddreißig.",
+      t61: "Let op: 'ein' en 'sechzig' → einundsechzig.",
+      t71: "Let op: 'ein' en 'siebzig' → einundsiebzig.",
+      tx1: "Let op: gebruik 'ein', geen 'eins' → {w}.",
+      t100: "'hundert' of 'einhundert'."
+    },
+    fa: {
+      label: 'FA · فارسی', brandSub: 'چرخ اعداد آلمانی',
+      modeLearn: 'آموزش', modeExam: 'آزمون', modePractice: 'تمرین',
+      modeLearnTag: 'حالت آموزش', modeExamTag: 'حالت آزمون',
+      themeTip: 'پوسته', muteTip: 'صدا', fsTip: 'تمام‌صفحه', fullscreen: 'تمام‌صفحه',
+      hardNums: 'سخت', errors: 'غلط‌ها', noRepeat: 'بدون تکرار',
+      remaining: 'باقی‌مانده', reset: 'بازنشانی', time: 'زمان', off: 'خاموش',
+      ones: 'یکان', tens: 'دهگان', rule: 'قاعده', ruleTip: 'نکته ویژه',
+      spin: 'چرخاندن', reveal: 'نمایش', hide: 'پنهان', listen: 'شنیدن',
+      noVoice: 'بدون صدا', noVoiceNote: 'صدای آلمانی (de-DE) نصب نیست.', ttsErr: 'خطا در پخش صدا.',
+      correct: 'درست', wrong: 'غلط', rate: 'درصد', history: 'تاریخچه',
+      clear: 'پاک کردن', emptyHist: 'هنوز موردی نیست.',
+      subWrite: 'نوشتن', subFind: 'پیدا کردن',
+      writeHint: 'عدد را به آلمانی بنویسید.', findHint: 'عدد درست را انتخاب کنید.',
+      writePh: 'به آلمانی بنویسید...', check: 'بررسی', next: 'بعدی',
+      findAsk: 'این چه عددی است؟', yourAns: 'پاسخ شما', correctAns: 'درست',
+      statusLearn: 'روی یک عدد بزنید.', statusLearnSel: 'عدد دیگر یا کلید جهت.',
+      statusExam: 'بچرخانید یا Space بزنید.', statusSpin: 'در حال چرخش...',
+      statusLanded: 'بلند بخوانید سپس نمایش دهید.', statusRevealed: 'امتیاز دهید یا دوباره بچرخانید.',
+      statusFilter: 'فیلتر انتخاب شد — بچرخانید!', statusReset: 'بازنشانی شد — آماده!',
+      statusNoErr: 'هنوز غلطی ثبت نشده.', statusDone: 'تمام شد — بازنشانی کنید.',
+      arrow21: 'ابتدا یکان، سپس دهگان', arrow13: 'ابتدا یکان، سپس 10',
+      scPick: 'انتخاب عدد', scPrevNext: 'قبلی/بعدی', scShowHide: 'نمایش/پنهان',
+      scCheckNext: 'بررسی / بعدی', scClickNum: 'روی جدول بزنید', dev: 'توسعه‌دهنده',
+      t1: "به‌تنهایی 'eins'؛ در ترکیبی 's' می‌افتد (21 → einundzwanzig).",
+      t11: "بی‌قاعده: 'einzehn' نیست ← elf.",
+      t12: "بی‌قاعده: 'zweizehn' نیست ← zwölf.",
+      t16: "توجه: 's' از 'sechs' حذف می‌شود ← sechzehn.",
+      t17: "توجه: 'en' از 'sieben' حذف می‌شود ← siebzehn.",
+      t30: "توجه: به‌جای '-zig' از '-ßig' استفاده می‌شود ← dreißig.",
+      t60: "توجه: 's' از 'sechs' حذف می‌شود ← sechzig.",
+      t70: "توجه: 'en' از 'sieben' حذف می‌شود ← siebzig.",
+      t66: "توجه: 'sechs' کامل + 'sechzig' ← sechsundsechzig.",
+      t77: "توجه: 'sieben' کامل + 'siebzig' ← siebenundsiebzig.",
+      t31: "توجه: 'ein' و '-ßig' ← einunddreißig.",
+      t61: "توجه: 'ein' و 'sechzig' ← einundsechzig.",
+      t71: "توجه: 'ein' و 'siebzig' ← einundsiebzig.",
+      tx1: "توجه: در ترکیبی 'ein' به‌جای 'eins' ← {w}.",
+      t100: "'hundert' یا 'einhundert' درست است."
+    },
+    ro: {
+      label: 'RO · Română', brandSub: 'Roata numerelor germane',
+      modeLearn: 'Învățare', modeExam: 'Test', modePractice: 'Exercițiu',
+      modeLearnTag: 'Mod învățare', modeExamTag: 'Mod test',
+      themeTip: 'Temă', muteTip: 'Sunet', fsTip: 'Ecran complet', fullscreen: 'Ecran complet',
+      hardNums: 'Dificile', errors: 'Greșeli', noRepeat: 'Fără repetare',
+      remaining: 'Rămas', reset: 'Resetează', time: 'Timp', off: 'Oprit',
+      ones: 'Unități', tens: 'Zeci', rule: 'Regulă', ruleTip: 'Regulă specială',
+      spin: 'Învârte', reveal: 'Arată', hide: 'Ascunde', listen: 'Ascultă',
+      noVoice: 'Fără voce', noVoiceNote: 'Voce germană (de-DE) lipsă.', ttsErr: 'Eroare audio.',
+      correct: 'Corect', wrong: 'Greșit', rate: 'Procent', history: 'Istoric',
+      clear: 'Șterge', emptyHist: 'Nicio înregistrare.',
+      subWrite: 'Scriere', subFind: 'Găsește',
+      writeHint: 'Scrie numărul în germană.', findHint: 'Apasă numărul corect.',
+      writePh: 'În germană...', check: 'Verifică', next: 'Următorul',
+      findAsk: 'Ce număr este?', yourAns: 'Răsp. tău', correctAns: 'Corect',
+      statusLearn: 'Atinge un număr din tabel.', statusLearnSel: 'Alege altul sau săgețile.',
+      statusExam: 'Învârte sau apasă Space.', statusSpin: 'Se învârte...',
+      statusLanded: 'Citește cu voce tare, apoi arată.', statusRevealed: 'Evaluează sau învârte.',
+      statusFilter: 'Filtru activ — învârte!', statusReset: 'Resetat — gata!',
+      statusNoErr: 'Nicio greșeală marcată.', statusDone: 'Gata — resetează.',
+      arrow21: 'Întâi unități, apoi zeci', arrow13: 'Întâi unități, apoi 10',
+      scPick: 'Alege număr', scPrevNext: 'Înapoi/Înainte', scShowHide: 'Arată/Ascunde',
+      scCheckNext: 'Verifică / Urm.', scClickNum: 'Apasă în tabel', dev: 'Dezvoltator',
+      t1: "Singur 'eins'; în compuse fără '-s' (21 → einundzwanzig).",
+      t11: "Neregulat: nu 'einzehn' → elf.",
+      t12: "Neregulat: nu 'zweizehn' → zwölf.",
+      t16: "Atenție: cade 's' din 'sechs' → sechzehn.",
+      t17: "Atenție: cade 'en' din 'sieben' → siebzehn.",
+      t30: "Atenție: '-ßig' în loc de '-zig' → dreißig.",
+      t60: "Atenție: cade 's' din 'sechs' → sechzig.",
+      t70: "Atenție: cade 'en' din 'sieben' → siebzig.",
+      t66: "Atenție: 'sechs' complet + 'sechzig' → sechsundsechzig.",
+      t77: "Atenție: 'sieben' complet + 'siebzig' → siebenundsiebzig.",
+      t31: "Atenție: 'ein' și '-ßig' → einunddreißig.",
+      t61: "Atenție: 'ein' și 'sechzig' → einundsechzig.",
+      t71: "Atenție: 'ein' și 'siebzig' → einundsiebzig.",
+      tx1: "Atenție: folosește 'ein', nu 'eins' → {w}.",
+      t100: "'hundert' sau 'einhundert'."
+    },
+    el: {
+      label: 'EL · Ελληνικά', brandSub: 'Τροχός γερμανικών αριθμών',
+      modeLearn: 'Μάθηση', modeExam: 'Τεστ', modePractice: 'Άσκηση',
+      modeLearnTag: 'Λειτουργία μάθησης', modeExamTag: 'Λειτουργία τεστ',
+      themeTip: 'Θέμα', muteTip: 'Ήχος', fsTip: 'Πλήρης οθόνη', fullscreen: 'Πλήρης οθόνη',
+      hardNums: 'Δύσκολα', errors: 'Λάθη', noRepeat: 'Χωρίς επανάληψη',
+      remaining: 'Υπόλοιπο', reset: 'Επαναφορά', time: 'Χρόνος', off: 'Κλειστό',
+      ones: 'Μονάδες', tens: 'Δεκάδες', rule: 'Κανόνας', ruleTip: 'Ειδικός κανόνας',
+      spin: 'Γύρνα', reveal: 'Εμφάνιση', hide: 'Απόκρυψη', listen: 'Άκουσε',
+      noVoice: 'Χωρίς φωνή', noVoiceNote: 'Δεν υπάρχει γερμανική φωνή.', ttsErr: 'Σφάλμα φωνής.',
+      correct: 'Σωστό', wrong: 'Λάθος', rate: 'Ποσοστό', history: 'Ιστορικό',
+      clear: 'Καθαρισμός', emptyHist: 'Δεν υπάρχουν εγγραφές.',
+      subWrite: 'Γραφή', subFind: 'Βρες αριθμό',
+      writeHint: 'Γράψε τον αριθμό στα γερμανικά.', findHint: 'Επίλεξε τον σωστό αριθμό.',
+      writePh: 'Στα γερμανικά...', check: 'Έλεγχος', next: 'Επόμενο',
+      findAsk: 'Ποιος αριθμός είναι;', yourAns: 'Δική σου', correctAns: 'Σωστό',
+      statusLearn: 'Πάτα έναν αριθμό.', statusLearnSel: 'Διάλεξε άλλον ή βέλη.',
+      statusExam: 'Γύρνα ή πάτα Space.', statusSpin: 'Γυρίζει...',
+      statusLanded: 'Διάβασε δυνατά και εμφάνισε.', statusRevealed: 'Βαθμολόγησε ή ξαναγύρνα.',
+      statusFilter: 'Φίλτρο έτοιμο — γύρνα!', statusReset: 'Επαναφορά έτοιμη!',
+      statusNoErr: 'Δεν υπάρχουν λάθη.', statusDone: 'Τέλος — επαναφορά.',
+      arrow21: 'Πρώτα μονάδες, μετά δεκάδες', arrow13: 'Πρώτα μονάδες, μετά 10',
+      scPick: 'Επιλογή', scPrevNext: 'Προηγ./Επόμ.', scShowHide: 'Εμφ./Απόκρ.',
+      scCheckNext: 'Έλεγχος / Επόμ.', scClickNum: 'Κλικ στον πίνακα', dev: 'Δημιουργός',
+      t1: "Μόνο του 'eins'· σε σύνθετα χωρίς '-s' (21 → einundzwanzig).",
+      t11: "Ανώμαλο: όχι 'einzehn' → elf.",
+      t12: "Ανώμαλο: όχι 'zweizehn' → zwölf.",
+      t16: "Προσοχή: χάνεται το 's' του 'sechs' → sechzehn.",
+      t17: "Προσοχή: χάνεται το 'en' του 'sieben' → siebzehn.",
+      t30: "Προσοχή: '-ßig' αντί '-zig' → dreißig.",
+      t60: "Προσοχή: χάνεται το 's' του 'sechs' → sechzig.",
+      t70: "Προσοχή: χάνεται το 'en' του 'sieben' → siebzig.",
+      t66: "Προσοχή: πλήρες 'sechs' + 'sechzig' → sechsundsechzig.",
+      t77: "Προσοχή: πλήρες 'sieben' + 'siebzig' → siebenundsiebzig.",
+      t31: "Προσοχή: 'ein' και '-ßig' → einunddreißig.",
+      t61: "Προσοχή: 'ein' και 'sechzig' → einundsechzig.",
+      t71: "Προσοχή: 'ein' και 'siebzig' → einundsiebzig.",
+      tx1: "Προσοχή: 'ein', όχι 'eins' → {w}.",
+      t100: "'hundert' ή 'einhundert'."
+    },
+    id: {
+      label: 'ID · Indonesia', brandSub: 'Roda angka Jerman',
+      modeLearn: 'Belajar', modeExam: 'Kuis', modePractice: 'Latihan',
+      modeLearnTag: 'Mode belajar', modeExamTag: 'Mode kuis',
+      themeTip: 'Tema', muteTip: 'Suara', fsTip: 'Layar penuh', fullscreen: 'Layar penuh',
+      hardNums: 'Sulit', errors: 'Salah', noRepeat: 'Tanpa ulang',
+      remaining: 'Sisa', reset: 'Reset', time: 'Waktu', off: 'Mati',
+      ones: 'Satuan', tens: 'Puluhan', rule: 'Aturan', ruleTip: 'Aturan khusus',
+      spin: 'Putar', reveal: 'Tampilkan', hide: 'Sembunyi', listen: 'Dengar',
+      noVoice: 'Tanpa suara', noVoiceNote: 'Suara Jerman (de-DE) tidak ada.', ttsErr: 'Suara gagal.',
+      correct: 'Benar', wrong: 'Salah', rate: 'Akurasi', history: 'Riwayat',
+      clear: 'Hapus', emptyHist: 'Belum ada data.',
+      subWrite: 'Menulis', subFind: 'Cari angka',
+      writeHint: 'Tulis angka dalam bahasa Jerman.', findHint: 'Klik angka yang benar.',
+      writePh: 'Dalam bahasa Jerman...', check: 'Cek', next: 'Berikut',
+      findAsk: 'Angka berapa ini?', yourAns: 'Jawabanmu', correctAns: 'Benar',
+      statusLearn: 'Ketuk angka di tabel.', statusLearnSel: 'Pilih lain atau tombol panah.',
+      statusExam: 'Putar atau tekan Space.', statusSpin: 'Berputar...',
+      statusLanded: 'Ucapkan lalu tampilkan.', statusRevealed: 'Nilai atau putar lagi.',
+      statusFilter: 'Filter dipilih — putar!', statusReset: 'Direset — siap!',
+      statusNoErr: 'Belum ada kesalahan.', statusDone: 'Selesai — silakan reset.',
+      arrow21: 'Satuan dulu, lalu puluhan', arrow13: 'Satuan dulu, lalu 10',
+      scPick: 'Pilih angka', scPrevNext: 'Sblm/Brkt', scShowHide: 'Tampil/Semb.',
+      scCheckNext: 'Cek / Berikut', scClickNum: 'Klik di tabel', dev: 'Pengembang',
+      t1: "Sendiri 'eins'; majemuk tanpa '-s' (21 → einundzwanzig).",
+      t11: "Tak beraturan: bukan 'einzehn' → elf.",
+      t12: "Tak beraturan: bukan 'zweizehn' → zwölf.",
+      t16: "Catatan: 's' pada 'sechs' hilang → sechzehn.",
+      t17: "Catatan: 'en' pada 'sieben' hilang → siebzehn.",
+      t30: "Catatan: pakai '-ßig' bukan '-zig' → dreißig.",
+      t60: "Catatan: 's' pada 'sechs' hilang → sechzig.",
+      t70: "Catatan: 'en' pada 'sieben' hilang → siebzig.",
+      t66: "Catatan: 'sechs' utuh + 'sechzig' → sechsundsechzig.",
+      t77: "Catatan: 'sieben' utuh + 'siebzig' → siebenundsiebzig.",
+      t31: "Catatan: 'ein' dan '-ßig' → einunddreißig.",
+      t61: "Catatan: 'ein' dan 'sechzig' → einundsechzig.",
+      t71: "Catatan: 'ein' dan 'siebzig' → einundsiebzig.",
+      tx1: "Catatan: pakai 'ein', bukan 'eins' → {w}.",
+      t100: "'hundert' atau 'einhundert'."
+    },
+    vi: {
+      label: 'VI · Tiếng Việt', brandSub: 'Vòng quay số tiếng Đức',
+      modeLearn: 'Học', modeExam: 'Kiểm tra', modePractice: 'Luyện tập',
+      modeLearnTag: 'Chế độ học', modeExamTag: 'Chế độ kiểm tra',
+      themeTip: 'Giao diện', muteTip: 'Âm thanh', fsTip: 'Toàn màn hình', fullscreen: 'Toàn màn hình',
+      hardNums: 'Khó', errors: 'Lỗi sai', noRepeat: 'Không lặp',
+      remaining: 'Còn lại', reset: 'Đặt lại', time: 'Giờ', off: 'Tắt',
+      ones: 'Hàng đơn vị', tens: 'Hàng chục', rule: 'Quy tắc', ruleTip: 'Quy tắc đặc biệt',
+      spin: 'Quay', reveal: 'Hiện đáp án', hide: 'Ẩn', listen: 'Nghe',
+      noVoice: 'Không có giọng', noVoiceNote: 'Chưa cài giọng tiếng Đức (de-DE).', ttsErr: 'Không phát được.',
+      correct: 'Đúng', wrong: 'Sai', rate: 'Tỷ lệ', history: 'Lịch sử',
+      clear: 'Xóa', emptyHist: 'Chưa có lượt nào.',
+      subWrite: 'Viết', subFind: 'Tìm số',
+      writeHint: 'Nhập số bằng tiếng Đức.', findHint: 'Chọn số đúng trên bảng.',
+      writePh: 'Nhập tiếng Đức...', check: 'Kiểm tra', next: 'Tiếp',
+      findAsk: 'Đây là số nào?', yourAns: 'Bạn nhập', correctAns: 'Đáp án',
+      statusLearn: 'Chạm một số trên bảng.', statusLearnSel: 'Chọn số khác hoặc phím mũi tên.',
+      statusExam: 'Quay hoặc nhấn Space.', statusSpin: 'Đang quay...',
+      statusLanded: 'Đọc to rồi hiện đáp án.', statusRevealed: 'Chấm điểm hoặc quay tiếp.',
+      statusFilter: 'Đã chọn bộ lọc — quay ngay!', statusReset: 'Đã đặt lại — sẵn sàng!',
+      statusNoErr: 'Chưa có lỗi nào.', statusDone: 'Đã hết số — hãy đặt lại.',
+      arrow21: 'Đơn vị trước, chục sau', arrow13: 'Đơn vị trước, 10 sau',
+      scPick: 'Chọn số', scPrevNext: 'Trước/Sau', scShowHide: 'Hiện/Ẩn',
+      scCheckNext: 'Kiểm tra / Tiếp', scClickNum: 'Nhấn trên bảng', dev: 'Nhà phát triển',
+      t1: "Đứng riêng là 'eins'; ghép bỏ '-s' (21 → einundzwanzig).",
+      t11: "Bất quy tắc: không phải 'einzehn' → elf.",
+      t12: "Bất quy tắc: không phải 'zweizehn' → zwölf.",
+      t16: "Lưu ý: bỏ 's' ở 'sechs' → sechzehn.",
+      t17: "Lưu ý: bỏ 'en' ở 'sieben' → siebzehn.",
+      t30: "Lưu ý: dùng '-ßig' thay vì '-zig' → dreißig.",
+      t60: "Lưu ý: bỏ 's' ở 'sechs' → sechzig.",
+      t70: "Lưu ý: bỏ 'en' ở 'sieben' → siebzig.",
+      t66: "Lưu ý: giữ 'sechs' + 'sechzig' → sechsundsechzig.",
+      t77: "Lưu ý: giữ 'sieben' + 'siebzig' → siebenundsiebzig.",
+      t31: "Lưu ý: dùng 'ein' và '-ßig' → einunddreißig.",
+      t61: "Lưu ý: 'ein' và 'sechzig' → einundsechzig.",
+      t71: "Lưu ý: 'ein' và 'siebzig' → einundsiebzig.",
+      tx1: "Lưu ý: số ghép dùng 'ein', không 'eins' → {w}.",
+      t100: "Dùng 'hundert' hoặc 'einhundert'."
+    }
+  };
+
+  function getGrammarTip(n, fullText, lang) {
+    const L = I18N[lang || state.lang] || I18N.tr;
+    switch (n) {
+      case 1: return L.t1;
+      case 11: return L.t11;
+      case 12: return L.t12;
+      case 16: return L.t16;
+      case 17: return L.t17;
+      case 30: return L.t30;
+      case 60: return L.t60;
+      case 70: return L.t70;
+      case 66: return L.t66;
+      case 77: return L.t77;
+      case 31: return L.t31;
+      case 61: return L.t61;
+      case 71: return L.t71;
+      case 21:
+      case 41:
+      case 51:
+      case 81:
+      case 91:
+        return L.tx1.replace('{w}', fullText);
+      case 100: return L.t100;
+      default: return null;
+    }
+  }
+
+  function numberToGerman(n, lang) {
+    if (!Number.isInteger(n) || n < 0 || n > 100) {
+      throw new RangeError(`Expected integer in [0, 100], got: ${n}`);
+    }
+
+    let fullText = '';
+    let onesPart = '';
+    let connector = '';
+    let tensPart = '';
+    let isInverted = false;
+
+    if (n <= 9) {
+      fullText = ONES_STANDALONE[n];
+      onesPart = fullText;
+    } else if (n <= 12) {
+      fullText = TEENS[n];
+      onesPart = fullText;
+    } else if (n <= 19) {
+      fullText = TEENS[n];
+      onesPart = TEEN_ONES_PART[n];
+      tensPart = 'zehn';
+      isInverted = true;
+    } else if (n === 100) {
+      fullText = 'hundert';
+      tensPart = 'hundert';
+    } else if (n % 10 === 0) {
+      fullText = TENS[n];
+      tensPart = TENS[n];
+    } else {
+      const onesDigit = n % 10;
+      const tensValue = Math.floor(n / 10) * 10;
+      onesPart = ONES_COMPOUND[onesDigit];
+      connector = 'und';
+      tensPart = TENS[tensValue];
+      fullText = onesPart + connector + tensPart;
+      isInverted = true;
+    }
+
+    const grammarTip = getGrammarTip(n, fullText, lang);
+
+    return {
+      fullText,
+      onesPart,
+      connector,
+      tensPart,
+      isInverted,
+      grammarTip
+    };
+  }
+
+  /* =========================================================
+   * 2. CONSTANTS & APPLICATION STATE
+   * ========================================================= */
+  const TWO_PI = Math.PI * 2;
+  const STOLPERSTEINE = [11, 12, 16, 17, 21, 30, 31, 36, 37, 60, 61, 66, 67, 70, 71, 76, 77, 81, 91, 100];
+
+  const SLICE_COLORS_DARK = ['#833ab4', '#c13584', '#e1306c', '#f56040', '#0095f6', '#5851db'];
+  const SLICE_COLORS_LIGHT = ['#833ab4', '#c13584', '#e1306c', '#f56040', '#0095f6', '#5851db'];
+
+  const ICONS = {
+    sun: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    soundOn: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    soundOff: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+    expand: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+    collapse: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+    eye: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeOff: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+    info: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+  };
+
+  const state = {
+    mode: 'learn',          // 'learn' | 'exam' | 'practice'
+    filter: '0-100',        // '0-20' | '21-100' | '0-100' | 'stolpersteine' | 'wrong'
+    noRepeat: false,
+    usedNumbers: new Set(),
+    wrongNumbers: new Set(),
+    currentNumber: null,
+    currentData: null,
+    lastLearnNumber: null,
+    revealed: false,
+    scoredCurrent: false,
+    isSpinning: false,
+    rotation: 0,
+    displaySlices: [],
+    winningSliceIndex: null,
+    hubLiveNumber: null,
+    timerSeconds: 0,        // 0 | 5 | 10
+    countdownId: null,
+    countdownDeadline: 0,
+    scoreCorrect: 0,
+    scoreWrong: 0,
+    history: [],            // { number, word, ok }
+    muted: false,
+    theme: 'dark',
+    lang: 'tr',
+    deVoice: null,
+    ttsSupported: false,
+    practiceSubmode: 'write', // 'write' | 'find'
+    practiceNumber: null,
+    practiceData: null,
+    practiceAnswered: false
+  };
+
+  /* =========================================================
+   * 3. DOM REFERENCES
+   * ========================================================= */
+  const el = {
+    html: document.documentElement,
+    appRoot: document.getElementById('appRoot'),
+    edgeGlow: document.getElementById('edgeGlow'),
+    modeLearnBtn: document.getElementById('modeLearnBtn'),
+    modeExamBtn: document.getElementById('modeExamBtn'),
+    modePracticeBtn: document.getElementById('modePracticeBtn'),
+    langSelect: document.getElementById('langSelect'),
+    brandSub: document.getElementById('brandSub'),
+    fsLabel: document.getElementById('fsLabel'),
+    stolperBtn: document.getElementById('stolperBtn'),
+    wrongFilterLabel: document.getElementById('wrongFilterLabel'),
+    noRepeatWrap: document.getElementById('noRepeatWrap'),
+    noRepeatLabel: document.getElementById('noRepeatLabel'),
+    remainingLabel: document.getElementById('remainingLabel'),
+    timerLabel: document.getElementById('timerLabel'),
+    timerOffBtn: document.getElementById('timerOffBtn'),
+    legOnes: document.getElementById('legOnes'),
+    legTens: document.getElementById('legTens'),
+    legTip: document.getElementById('legTip'),
+    spinLabel: document.getElementById('spinLabel'),
+    richtigLabel: document.getElementById('richtigLabel'),
+    falschLabel: document.getElementById('falschLabel'),
+    statOkLabel: document.getElementById('statOkLabel'),
+    statErrLabel: document.getElementById('statErrLabel'),
+    statPctLabel: document.getElementById('statPctLabel'),
+    historyTitle: document.getElementById('historyTitle'),
+    writeCheckLabel: document.getElementById('writeCheckLabel'),
+    writeNextLabel: document.getElementById('writeNextLabel'),
+    findListenLabel: document.getElementById('findListenLabel'),
+    findNextLabel: document.getElementById('findNextLabel'),
+    devCredit: document.getElementById('devCredit'),
+    practicePanel: document.getElementById('practicePanel'),
+    subWriteBtn: document.getElementById('subWriteBtn'),
+    subFindBtn: document.getElementById('subFindBtn'),
+    practiceHint: document.getElementById('practiceHint'),
+    writeView: document.getElementById('writeView'),
+    writeNumber: document.getElementById('writeNumber'),
+    writeListenBtn: document.getElementById('writeListenBtn'),
+    writeListenLabel: document.getElementById('writeListenLabel'),
+    writeInput: document.getElementById('writeInput'),
+    umlautBtns: Array.from(document.querySelectorAll('.umlaut-btn[data-char]')),
+    writeBackBtn: document.getElementById('writeBackBtn'),
+    writeClearBtn: document.getElementById('writeClearBtn'),
+    writeCheckBtn: document.getElementById('writeCheckBtn'),
+    writeNextBtn: document.getElementById('writeNextBtn'),
+    writeFeedback: document.getElementById('writeFeedback'),
+    writeFbTitle: document.getElementById('writeFbTitle'),
+    writeFbCompare: document.getElementById('writeFbCompare'),
+    writeFbWord: document.getElementById('writeFbWord'),
+    writeFbMorph: document.getElementById('writeFbMorph'),
+    writeFbTip: document.getElementById('writeFbTip'),
+    findView: document.getElementById('findView'),
+    findPromptWord: document.getElementById('findPromptWord'),
+    findListenBtn: document.getElementById('findListenBtn'),
+    findNextBtn: document.getElementById('findNextBtn'),
+    findZeroCell: document.getElementById('findZeroCell'),
+    findFeedback: document.getElementById('findFeedback'),
+    findGrid: document.getElementById('findGrid'),
+    modeDot: document.getElementById('modeDot'),
+    modeTagText: document.getElementById('modeTagText'),
+    themeBtn: document.getElementById('themeBtn'),
+    themeIcon: document.getElementById('themeIcon'),
+    muteBtn: document.getElementById('muteBtn'),
+    muteIcon: document.getElementById('muteIcon'),
+    fullscreenBtn: document.getElementById('fullscreenBtn'),
+    fsIcon: document.getElementById('fsIcon'),
+    filterBtns: Array.from(document.querySelectorAll('.filter-btn')),
+    wrongCountBadge: document.getElementById('wrongCountBadge'),
+    noRepeatToggle: document.getElementById('noRepeatToggle'),
+    remainingCount: document.getElementById('remainingCount'),
+    totalPoolCount: document.getElementById('totalPoolCount'),
+    resetPoolBtn: document.getElementById('resetPoolBtn'),
+    timerSelector: document.getElementById('timerSelector'),
+    timerOpts: Array.from(document.querySelectorAll('.timer-opt')),
+    boardPanel: document.getElementById('boardPanel'),
+    numberGrid: document.getElementById('numberGrid'),
+    zeroCell: document.getElementById('zeroCell'),
+    wheelContainer: document.getElementById('wheelContainer'),
+    wheelCanvas: document.getElementById('wheelCanvas'),
+    wheelPointer: document.getElementById('wheelPointer'),
+    spinBtn: document.getElementById('spinBtn'),
+    countdownWrap: document.getElementById('countdownWrap'),
+    countdownFill: document.getElementById('countdownFill'),
+    countdownText: document.getElementById('countdownText'),
+    giantNumber: document.getElementById('giantNumber'),
+    statusHint: document.getElementById('statusHint'),
+    answerBox: document.getElementById('answerBox'),
+    germanWord: document.getElementById('germanWord'),
+    altNote: document.getElementById('altNote'),
+    morphArea: document.getElementById('morphArea'),
+    grammarTip: document.getElementById('grammarTip'),
+    revealBtn: document.getElementById('revealBtn'),
+    revealIcon: document.getElementById('revealIcon'),
+    revealLabel: document.getElementById('revealLabel'),
+    listenBtn: document.getElementById('listenBtn'),
+    listenLabel: document.getElementById('listenLabel'),
+    listenNote: document.getElementById('listenNote'),
+    richtigBtn: document.getElementById('richtigBtn'),
+    falschBtn: document.getElementById('falschBtn'),
+    scoreCorrect: document.getElementById('scoreCorrect'),
+    scoreWrong: document.getElementById('scoreWrong'),
+    scorePercent: document.getElementById('scorePercent'),
+    historyList: document.getElementById('historyList'),
+    clearStatsBtn: document.getElementById('clearStatsBtn'),
+    shortcutBar: document.getElementById('shortcutBar')
+  };
+
+  /* =========================================================
+   * 4. WEB AUDIO API SYNTHESIZER (ZERO EXTERNAL FILES)
+   * ========================================================= */
+  const AudioFX = {
+    ctx: null,
+
+    ensureContext() {
+      if (state.muted) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      try {
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          const res = this.ctx.resume();
+          if (res && typeof res.catch === 'function') res.catch(() => {});
+        }
+        return this.ctx;
+      } catch (_err) {
+        return null;
+      }
+    },
+
+    select() {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.06);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.09, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    },
+
+    tick() {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(950, now);
+      osc.frequency.exponentialRampToValueAtTime(260, now + 0.025);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.03);
+    },
+
+    land() {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = now + i * 0.09;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.45);
+      });
+    },
+
+    correct() {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = now + i * 0.055;
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.12, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.58);
+      });
+    },
+
+    wrong() {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(620, now);
+      filter.connect(ctx.destination);
+
+      const notes = [164.81, 138.59]; // E3 -> C#3 soft warning
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = now + i * 0.14;
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        osc.connect(gain);
+        gain.connect(filter);
+        osc.start(t);
+        osc.stop(t + 0.3);
+      });
+    },
+
+    timerEnd() {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2200, now);
+      master.gain.setValueAtTime(0.9, now);
+      filter.connect(master);
+      master.connect(ctx.destination);
+
+      // 1.0s warm resolving marimba/chime cadence: G5 -> E5 -> D5 -> C-major triad
+      const playTone = (freq, startOffset, dur, peak, type) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = now + startOffset;
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0008, t);
+        gain.gain.linearRampToValueAtTime(peak, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        osc.connect(gain);
+        gain.connect(filter);
+        osc.start(t);
+        osc.stop(t + dur + 0.01);
+      };
+
+      // Opening melodic steps
+      [
+        { f: 783.99, t: 0.00, d: 0.24 }, // G5
+        { f: 659.25, t: 0.17, d: 0.24 }, // E5
+        { f: 587.33, t: 0.34, d: 0.26 }  // D5
+      ].forEach((n) => {
+        playTone(n.f, n.t, n.d, 0.11, 'triangle');
+        playTone(n.f, n.t, n.d, 0.07, 'sine');
+      });
+
+      // Resolving warm C-major triad ending cleanly at 1.00s
+      [
+        { f: 392.00, p: 0.08 }, // G4
+        { f: 523.25, p: 0.12 }, // C5
+        { f: 659.25, p: 0.08 }  // E5
+      ].forEach((c) => {
+        playTone(c.f, 0.54, 0.45, c.p, 'triangle');
+        playTone(c.f, 0.54, 0.45, c.p * 0.65, 'sine');
+      });
+    }
+  };
+
+  /* =========================================================
+   * 5. SPEECH SYNTHESIS (de-DE SAFE DETECTION)
+   * ========================================================= */
+  function detectGermanVoice() {
+    if (!('speechSynthesis' in window) || typeof window.speechSynthesis.getVoices !== 'function') {
+      state.ttsSupported = false;
+      state.deVoice = null;
+      updateListenButton();
+      return;
+    }
+    try {
+      const voices = window.speechSynthesis.getVoices() || [];
+      const exact = voices.find((v) => v.lang && v.lang.toLowerCase() === 'de-de');
+      const fallback = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('de'));
+      state.deVoice = exact || fallback || null;
+      state.ttsSupported = Boolean(state.deVoice);
+    } catch (_err) {
+      state.deVoice = null;
+      state.ttsSupported = false;
+    }
+    updateListenButton();
+  }
+
+  function t(key) {
+    const pack = I18N[state.lang] || I18N.tr;
+    return pack[key] !== undefined ? pack[key] : (I18N.tr[key] || '');
+  }
+
+  function updateListenButton() {
+    if (!state.ttsSupported) {
+      el.listenBtn.disabled = true;
+      el.listenBtn.title = `Keine deutsche Stimme (de-DE) (${t('noVoiceNote')})`;
+      el.listenLabel.textContent = `Kein Deutsch (${t('noVoice')})`;
+      el.listenNote.textContent = `Hinweis: ${t('noVoiceNote')}`;
+    } else {
+      el.listenBtn.disabled = state.currentNumber === null || state.isSpinning;
+      el.listenBtn.title = `${state.deVoice.name} (${state.deVoice.lang}) — Vorlesen (${t('listen')})`;
+      el.listenLabel.textContent = `Vorlesen (${t('listen')})`;
+      el.listenNote.textContent = '';
+    }
+    updateExtraListenButtons();
+  }
+
+  function updateExtraListenButtons() {
+    const canPractice = state.ttsSupported && state.practiceNumber !== null;
+    if (el.writeListenBtn) {
+      el.writeListenBtn.disabled = !canPractice;
+      if (el.writeListenLabel) {
+        el.writeListenLabel.textContent = state.ttsSupported ? `Vorlesen (${t('listen')})` : `Kein Deutsch (${t('noVoice')})`;
+      }
+    }
+    if (el.findListenBtn) {
+      el.findListenBtn.disabled = !canPractice;
+    }
+    if (el.findListenLabel) {
+      el.findListenLabel.textContent = `Vorlesen (${t('listen')})`;
+    }
+  }
+
+  function speakText(text) {
+    if (!state.ttsSupported || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'de-DE';
+      utter.voice = state.deVoice;
+      utter.rate = 0.9;
+      utter.pitch = 1.0;
+      window.speechSynthesis.speak(utter);
+    } catch (_err) {
+      el.listenNote.textContent = t('ttsErr');
+    }
+  }
+
+  function speakCurrentNumber() {
+    if (!state.currentData) return;
+    speakText(state.currentData.fullText);
+  }
+
+  /* =========================================================
+   * 6. POOL MANAGEMENT & DISPLAY SLICES
+   * ========================================================= */
+  function rangeArray(start, end) {
+    const arr = [];
+    for (let i = start; i <= end; i++) arr.push(i);
+    return arr;
+  }
+
+  function getBasePool() {
+    switch (state.filter) {
+      case '0-20': return rangeArray(0, 20);
+      case '21-100': return rangeArray(21, 100);
+      case 'stolpersteine': return STOLPERSTEINE.slice();
+      case 'wrong': return Array.from(state.wrongNumbers).sort((a, b) => a - b);
+      case '0-100':
+      default: return rangeArray(0, 100);
+    }
+  }
+
+  function getAvailablePool() {
+    const base = getBasePool();
+    if (!state.noRepeat) return base;
+    return base.filter((n) => !state.usedNumbers.has(n));
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildDisplaySlices(pool) {
+    if (!pool || pool.length === 0) return [];
+    return pool.slice();
+  }
+
+  function normalizeAngle(rad) {
+    return ((rad % TWO_PI) + TWO_PI) % TWO_PI;
+  }
+
+  function getPointerSliceIndex(rot, sliceCount) {
+    if (!sliceCount || sliceCount <= 0) return 0;
+    const sliceAngle = TWO_PI / sliceCount;
+    return Math.floor(normalizeAngle(-Math.PI / 2 - rot) / sliceAngle) % sliceCount;
+  }
+
+  function computeSpinEndRotation(currentRotation, targetSliceIndex, sliceCount, fullSpins, jitterFactor) {
+    // jitterFactor in [-0.28, 0.28] keeps pointer strictly within [0.22, 0.78] of slice
+    const sliceAngle = TWO_PI / Math.max(1, sliceCount);
+    const jitter = jitterFactor * sliceAngle;
+    const targetMod = normalizeAngle(-Math.PI / 2 - (targetSliceIndex + 0.5) * sliceAngle + jitter);
+    const currentMod = normalizeAngle(currentRotation);
+    const deltaMod = normalizeAngle(targetMod - currentMod);
+    return currentRotation + fullSpins * TWO_PI + deltaMod;
+  }
+
+  /* =========================================================
+   * 7. HIGH-DPI HTML5 CANVAS WHEEL RENDERER
+   * ========================================================= */
+  const ctx = el.wheelCanvas.getContext('2d');
+  let wheelSize = 420;
+
+  function resizeCanvas() {
+    const rect = el.wheelContainer.getBoundingClientRect();
+    const size = Math.max(220, Math.floor(Math.min(rect.width, rect.height || rect.width)));
+    const dpr = window.devicePixelRatio || 1;
+    wheelSize = size;
+    el.wheelCanvas.width = Math.round(size * dpr);
+    el.wheelCanvas.height = Math.round(size * dpr);
+    el.wheelCanvas.style.width = `${size}px`;
+    el.wheelCanvas.style.height = `${size}px`;
+    if (el.wheelPointer && rect.height > 0) {
+      el.wheelPointer.style.top = `${Math.max(-6, Math.round((rect.height - size) / 2 - 6))}px`;
+    }
+    drawWheel();
+  }
+
+  function drawWheel() {
+    const dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, wheelSize, wheelSize);
+
+    const cx = wheelSize / 2;
+    const cy = wheelSize / 2;
+    const outerRadius = wheelSize * 0.465;
+    const innerRadius = wheelSize * 0.43;
+    const hubRadius = Math.max(36, wheelSize * 0.165);
+    const sliceCount = state.displaySlices.length;
+    const palette = state.theme === 'light' ? SLICE_COLORS_LIGHT : SLICE_COLORS_DARK;
+    const htmlStyles = getComputedStyle(el.html);
+    const ringColor = htmlStyles.getPropertyValue('--wheel-ring').trim() || '#1c1c1e';
+    const dividerColor = htmlStyles.getPropertyValue('--wheel-divider').trim() || '#121212';
+    const hubBg = htmlStyles.getPropertyValue('--wheel-hub-bg').trim() || '#121212';
+    const hubText = htmlStyles.getPropertyValue('--wheel-hub-text').trim() || '#f5f5f5';
+
+    // Outer shadow & bezel ring
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerRadius, 0, TWO_PI);
+    ctx.shadowColor = state.theme === 'light' ? 'rgba(0, 0, 0, 0.12)' : 'rgba(0, 0, 0, 0.5)';
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = ringColor;
+    ctx.fill();
+    ctx.restore();
+
+    // Signature Instagram gradient accent rim
+    const rimGrad = ctx.createLinearGradient(cx - outerRadius, cy + outerRadius, cx + outerRadius, cy - outerRadius);
+    rimGrad.addColorStop(0, '#f09433');
+    rimGrad.addColorStop(0.25, '#e6683c');
+    rimGrad.addColorStop(0.5, '#dc2743');
+    rimGrad.addColorStop(0.75, '#cc2366');
+    rimGrad.addColorStop(1, '#bc1888');
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerRadius - 2, 0, TWO_PI);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = rimGrad;
+    ctx.stroke();
+
+    // Dynamic Slices (exact remaining pool size)
+    if (sliceCount === 0) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerRadius, 0, TWO_PI);
+      ctx.fillStyle = state.theme === 'light' ? '#e4e4e7' : '#27272a';
+      ctx.fill();
+    } else if (sliceCount === 1) {
+      const val = state.displaySlices[0];
+      const isWinner = !state.isSpinning && state.winningSliceIndex === 0;
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerRadius, 0, TWO_PI);
+      ctx.fillStyle = isWinner ? '#f5f5f5' : palette[0];
+      ctx.fill();
+      if (isWinner) {
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#dc2743';
+        ctx.stroke();
+      }
+      ctx.save();
+      ctx.translate(cx, cy - innerRadius * 0.68);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `800 ${Math.max(20, Math.min(34, innerRadius * 0.22))}px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`;
+      ctx.fillStyle = isWinner ? '#0f1419' : '#ffffff';
+      ctx.fillText(String(val), 0, 1);
+      ctx.restore();
+    } else {
+      const sliceAngle = TWO_PI / sliceCount;
+      const textRadius = sliceCount > 30
+        ? innerRadius * 0.83
+        : (sliceCount > 14 ? innerRadius * 0.76 : innerRadius * 0.68);
+      const arcHeight = textRadius * sliceAngle;
+      const fontSize = Math.max(7.5, Math.min(30, arcHeight * 0.62));
+      const baseLineWidth = sliceCount > 45 ? 0.75 : (sliceCount > 24 ? 1.2 : 1.8);
+
+      for (let i = 0; i < sliceCount; i++) {
+        const startAngle = state.rotation + i * sliceAngle;
+        const endAngle = startAngle + sliceAngle;
+        const midAngle = startAngle + sliceAngle / 2;
+        const val = state.displaySlices[i];
+        const isWinner = !state.isSpinning && state.winningSliceIndex === i;
+
+        let colorIdx = i % palette.length;
+        if (i === sliceCount - 1 && sliceCount > 1 && colorIdx === 0) {
+          colorIdx = 2;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, innerRadius, startAngle, endAngle);
+        ctx.closePath();
+
+        ctx.fillStyle = isWinner ? '#f5f5f5' : palette[colorIdx];
+        ctx.fill();
+
+        ctx.lineWidth = isWinner ? 2.5 : baseLineWidth;
+        ctx.strokeStyle = isWinner ? '#dc2743' : dividerColor;
+        ctx.stroke();
+
+        // Number label radially oriented and readable
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(midAngle);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 ${fontSize}px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`;
+
+        if (isWinner) {
+          ctx.fillStyle = '#0f1419';
+          ctx.shadowColor = 'transparent';
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = sliceCount > 50 ? 'rgba(0, 0, 0, 0.28)' : 'rgba(0, 0, 0, 0.35)';
+          ctx.shadowBlur = sliceCount > 50 ? 2 : 3;
+        }
+
+        const label = String(val);
+        // Flip text upside-down on left hemisphere so it stays comfortably readable
+        const normMid = normalizeAngle(midAngle);
+        if (normMid > Math.PI / 2 && normMid < Math.PI * 1.5) {
+          ctx.translate(textRadius, 0);
+          ctx.rotate(Math.PI);
+          ctx.fillText(label, 0, 0.5);
+        } else {
+          ctx.fillText(label, textRadius, 0.5);
+        }
+        ctx.restore();
+      }
+    }
+
+    // Adaptive Rim Pegs (at slice boundaries when <= 36, else 36 evenly spaced)
+    if (sliceCount > 0) {
+      const pegCount = Math.min(sliceCount, 36);
+      const pegStep = TWO_PI / pegCount;
+      const pegRadius = outerRadius - (outerRadius - innerRadius) / 2;
+      const pegSize = Math.max(2.1, wheelSize * 0.008);
+      for (let i = 0; i < pegCount; i++) {
+        const pegAngle = state.rotation + i * pegStep;
+        const px = cx + Math.cos(pegAngle) * pegRadius;
+        const py = cy + Math.sin(pegAngle) * pegRadius;
+        ctx.beginPath();
+        ctx.arc(px, py, pegSize, 0, TWO_PI);
+        ctx.fillStyle = '#f5f5f5';
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = dividerColor;
+        ctx.stroke();
+      }
+    }
+
+    // Center Clickable Hub (shows live / winning number or DREHEN when idle)
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, hubRadius, 0, TWO_PI);
+    ctx.fillStyle = hubBg;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+    ctx.shadowBlur = 10;
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = rimGrad;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    if (sliceCount === 0) {
+      ctx.fillStyle = hubText;
+      ctx.font = `800 ${Math.max(16, Math.min(34, hubRadius * 0.65))}px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`;
+      ctx.fillText('—', cx, cy + 1);
+    } else if (state.isSpinning && state.hubLiveNumber !== null) {
+      ctx.save();
+      ctx.globalAlpha = 0.88;
+      ctx.fillStyle = hubText;
+      const numFont = Math.max(18, Math.min(48, hubRadius * 0.72));
+      ctx.font = `800 ${numFont}px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`;
+      ctx.fillText(String(state.hubLiveNumber), cx, cy + 1);
+      ctx.restore();
+    } else if (!state.isSpinning && state.currentNumber !== null && state.mode === 'exam') {
+      ctx.fillStyle = hubText;
+      const numFont = Math.max(18, Math.min(50, hubRadius * 0.76));
+      ctx.font = `800 ${numFont}px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`;
+      ctx.fillText(String(state.currentNumber), cx, cy - hubRadius * 0.08);
+      ctx.save();
+      ctx.globalAlpha = 0.62;
+      ctx.fillStyle = hubText;
+      const subFont = Math.max(8, Math.min(13, hubRadius * 0.21));
+      ctx.font = `700 ${subFont}px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`;
+      ctx.fillText('DREHEN', cx, cy + hubRadius * 0.48);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = hubText;
+      const hubFontSize = Math.max(10, Math.min(19, hubRadius * 0.3));
+      ctx.font = `800 ${hubFontSize}px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`;
+      ctx.fillText('DREHEN', cx, cy + 1);
+    }
+  }
+
+  /* =========================================================
+   * 8. SPIN ANIMATION & COUNTDOWN TIMER
+   * ========================================================= */
+  function stopCountdown() {
+    if (state.countdownId !== null) {
+      clearInterval(state.countdownId);
+      state.countdownId = null;
+    }
+    el.countdownFill.classList.remove('warn', 'danger');
+    if (state.mode === 'exam' && state.timerSeconds > 0) {
+      el.countdownFill.style.width = '100%';
+      el.countdownText.textContent = `${state.timerSeconds} s`;
+    }
+  }
+
+  function startCountdownIfNeeded() {
+    stopCountdown();
+    if (state.mode !== 'exam' || state.timerSeconds <= 0 || state.currentNumber === null) {
+      return;
+    }
+    const totalMs = state.timerSeconds * 1000;
+    state.countdownDeadline = performance.now() + totalMs;
+    el.countdownFill.style.width = '100%';
+    el.countdownText.textContent = `${state.timerSeconds} s`;
+
+    state.countdownId = setInterval(() => {
+      const remainingMs = state.countdownDeadline - performance.now();
+      if (remainingMs <= 0) {
+        el.countdownFill.style.width = '0%';
+        el.countdownFill.classList.add('danger');
+        el.countdownText.textContent = '0 s';
+        clearInterval(state.countdownId);
+        state.countdownId = null;
+        AudioFX.timerEnd();
+        return;
+      }
+      const pct = Math.max(0, Math.min(100, (remainingMs / totalMs) * 100));
+      el.countdownFill.style.width = `${pct}%`;
+      el.countdownText.textContent = `${Math.ceil(remainingMs / 1000)} s`;
+      el.countdownFill.classList.toggle('warn', pct <= 50 && pct > 25);
+      el.countdownFill.classList.toggle('danger', pct <= 25);
+    }, 60);
+  }
+
+  function triggerPointerTick() {
+    el.wheelPointer.classList.remove('tick');
+    void el.wheelPointer.offsetWidth;
+    el.wheelPointer.classList.add('tick');
+  }
+
+  function spinWheel() {
+    if (state.isSpinning) return;
+    const pool = getAvailablePool();
+    if (pool.length === 0) {
+      updatePoolUI();
+      return;
+    }
+
+    stopCountdown();
+    AudioFX.ensureContext();
+
+    state.displaySlices = buildDisplaySlices(pool);
+    const sliceCount = state.displaySlices.length;
+    const targetNumber = pool[Math.floor(Math.random() * pool.length)];
+    const targetSliceIndex = state.displaySlices.indexOf(targetNumber);
+    const currentTopIndex = getPointerSliceIndex(state.rotation, sliceCount);
+
+    state.winningSliceIndex = null;
+    state.hubLiveNumber = state.displaySlices[currentTopIndex];
+    state.isSpinning = true;
+    state.revealed = false;
+    state.scoredCurrent = false;
+    state.currentNumber = null;
+    state.currentData = null;
+
+    // Reset center panel during spin
+    el.answerBox.classList.add('hidden');
+    el.giantNumber.textContent = '?';
+    el.giantNumber.classList.add('empty');
+    el.giantNumber.classList.remove('pop');
+    el.statusHint.textContent = `Rad dreht sich... (${t('statusSpin')})`;
+    el.revealBtn.disabled = true;
+    el.richtigBtn.disabled = true;
+    el.falschBtn.disabled = true;
+    el.richtigBtn.classList.remove('selected');
+    el.falschBtn.classList.remove('selected');
+    el.spinBtn.disabled = true;
+    updateListenButton();
+
+    const startRotation = state.rotation;
+    const fullSpins = 4 + Math.floor(Math.random() * 2);
+    const jitterFactor = Math.random() * 0.56 - 0.28;
+    const endRotation = computeSpinEndRotation(startRotation, targetSliceIndex, sliceCount, fullSpins, jitterFactor);
+    const duration = 2200 + Math.floor(Math.random() * 300);
+    const startTime = performance.now();
+    let lastSliceIdx = currentTopIndex;
+    let lastTickTime = 0;
+
+    function frame(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Smooth cubic ease-out
+      const eased = 1 - Math.pow(1 - t, 3.2);
+      state.rotation = startRotation + (endRotation - startRotation) * eased;
+
+      const sliceIdx = getPointerSliceIndex(state.rotation, sliceCount);
+      state.hubLiveNumber = state.displaySlices[sliceIdx];
+      if (sliceIdx !== lastSliceIdx) {
+        lastSliceIdx = sliceIdx;
+        if (now - lastTickTime >= 30) {
+          lastTickTime = now;
+          AudioFX.tick();
+          triggerPointerTick();
+        }
+      }
+
+      drawWheel();
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+        return;
+      }
+
+      // Spin finished cleanly on exact targetNumber
+      state.rotation = endRotation;
+      state.isSpinning = false;
+      state.winningSliceIndex = targetSliceIndex;
+      state.hubLiveNumber = targetNumber;
+      state.currentNumber = targetNumber;
+      state.currentData = numberToGerman(targetNumber);
+
+      if (state.noRepeat) {
+        state.usedNumbers.add(targetNumber);
+      }
+
+      AudioFX.land();
+      drawWheel();
+      showLandedNumber();
+      updatePoolUI();
+      startCountdownIfNeeded();
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  /* =========================================================
+   * 9. RESULT CARD, 10×10 TEACHING BOARD & MORPHOLOGY
+   * ========================================================= */
+  let boardCells = [];
+
+  function renderNumberGrid() {
+    const frag = document.createDocumentFragment();
+    boardCells = [el.zeroCell];
+    el.zeroCell.addEventListener('click', () => selectLearnNumber(0));
+
+    for (let n = 1; n <= 100; n++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'num-cell';
+      btn.dataset.num = String(n);
+      btn.textContent = String(n);
+      btn.setAttribute('role', 'gridcell');
+      if (n % 10 === 0) btn.classList.add('is-ten');
+      if (numberToGerman(n).grammarTip !== null) {
+        btn.classList.add('has-tip');
+        btn.title = `${n} — Regelhinweis (${t('ruleTip')})`;
+      }
+      btn.addEventListener('click', () => selectLearnNumber(n));
+      frag.appendChild(btn);
+      boardCells.push(btn);
+    }
+
+    el.numberGrid.innerHTML = '';
+    el.numberGrid.appendChild(frag);
+    updateBoardFilterHighlights();
+  }
+
+  function updateBoardFilterHighlights() {
+    if (!boardCells.length) return;
+    const baseSet = new Set(getBasePool());
+    const dimOutside = state.filter !== '0-100';
+
+    for (let i = 0; i < boardCells.length; i++) {
+      const cell = boardCells[i];
+      const num = Number(cell.dataset.num);
+      const isDim = dimOutside && !baseSet.has(num);
+      const isSel = state.mode === 'learn' && state.currentNumber === num;
+      cell.classList.toggle('is-dimmed', isDim);
+      cell.classList.toggle('is-selected', isSel);
+      cell.setAttribute('aria-pressed', String(isSel));
+    }
+  }
+
+  function renderAnswerDetails(n, data) {
+    el.germanWord.innerHTML = buildWordHTML(n, data);
+    if (n === 100) {
+      el.altNote.textContent = '(einhundert)';
+      el.altNote.style.display = 'block';
+    } else {
+      el.altNote.style.display = 'none';
+    }
+
+    el.morphArea.innerHTML = buildMorphologyHTML(n, data);
+
+    if (data.grammarTip) {
+      el.grammarTip.innerHTML = `<span style="margin-top:2px;flex-shrink:0;">${ICONS.info}</span><span>${data.grammarTip}</span>`;
+      el.grammarTip.classList.remove('hidden');
+    } else {
+      el.grammarTip.classList.add('hidden');
+      el.grammarTip.innerHTML = '';
+    }
+  }
+
+  function updateRevealButtonLabel() {
+    if (state.mode === 'learn' && state.revealed && state.currentNumber !== null) {
+      el.revealIcon.innerHTML = ICONS.eyeOff;
+      el.revealLabel.textContent = `Verbergen (${t('hide')})`;
+    } else {
+      el.revealIcon.innerHTML = ICONS.eye;
+      el.revealLabel.textContent = `Auflösen (${t('reveal')})`;
+    }
+  }
+
+  function selectLearnNumber(n) {
+    if (state.mode !== 'learn') return;
+    if (!Number.isInteger(n) || n < 0 || n > 100) return;
+
+    state.currentNumber = n;
+    state.currentData = numberToGerman(n);
+    state.lastLearnNumber = n;
+    state.revealed = true;
+
+    AudioFX.select();
+
+    el.giantNumber.textContent = String(n);
+    el.giantNumber.classList.remove('empty', 'pop');
+    void el.giantNumber.offsetWidth;
+    el.giantNumber.classList.add('pop');
+
+    renderAnswerDetails(n, state.currentData);
+    el.answerBox.classList.remove('hidden');
+    el.statusHint.textContent = `Weitere Zahl wählen (${t('statusLearnSel')})`;
+    el.revealBtn.disabled = false;
+    updateRevealButtonLabel();
+    updateListenButton();
+    updateBoardFilterHighlights();
+  }
+
+  function showLandedNumber() {
+    el.giantNumber.textContent = String(state.currentNumber);
+    el.giantNumber.classList.remove('empty', 'pop');
+    void el.giantNumber.offsetWidth;
+    el.giantNumber.classList.add('pop');
+
+    if (state.mode === 'learn') {
+      el.statusHint.textContent = `Zahl wählen (${t('statusLearn')})`;
+    } else {
+      el.statusHint.textContent = `Zahl laut vorlesen, dann auflösen (${t('statusLanded')})`;
+    }
+
+    el.revealBtn.disabled = false;
+    updateRevealButtonLabel();
+    el.richtigBtn.disabled = false;
+    el.falschBtn.disabled = false;
+    el.richtigBtn.classList.remove('selected');
+    el.falschBtn.classList.remove('selected');
+    el.spinBtn.disabled = false;
+    updateListenButton();
+  }
+
+  function buildWordHTML(n, data) {
+    if (n >= 21 && n <= 99 && n % 10 !== 0) {
+      return `<span class="part-ones">${data.onesPart}</span><span class="part-conn">${data.connector}</span><span class="part-tens">${data.tensPart}</span>`;
+    }
+    if (n >= 13 && n <= 19) {
+      return `<span class="part-ones">${data.onesPart}</span><span class="part-tens">${data.tensPart}</span>`;
+    }
+    if (n >= 20 && n <= 100 && (n % 10 === 0 || n === 100)) {
+      return `<span class="part-tens">${data.fullText}</span>`;
+    }
+    return `<span class="part-ones">${data.fullText}</span>`;
+  }
+
+  function buildMorphologyHTML(n, data) {
+    if (n >= 21 && n <= 99 && n % 10 !== 0) {
+      const onesDigit = n % 10;
+      const tensDigit = Math.floor(n / 10);
+      const tensValue = tensDigit * 10;
+      return `
+        <div class="morph-arrow">← Erst Einer, dann Zehner (${t('arrow21')})</div>
+        <div class="digit-map" aria-label="Stellenwert">
+          <span class="digit-chip tens">${tensDigit}</span>
+          <span class="digit-chip ones">${onesDigit}</span>
+          <span style="color:var(--text-muted);font-size:1rem;">→</span>
+          <span style="color:var(--ones-color);font-size:1rem;">${onesDigit}</span>
+          <span style="color:var(--conn-color);font-size:0.9rem;">+ und +</span>
+          <span style="color:var(--tens-color);font-size:1rem;">${tensValue}</span>
+        </div>
+        <div class="morph-pills">
+          <span class="morph-pill ones"><span class="d-val">${onesDigit}:</span> ${data.onesPart}</span>
+          <span class="morph-plus">+</span>
+          <span class="morph-pill conn">${data.connector}</span>
+          <span class="morph-plus">+</span>
+          <span class="morph-pill tens"><span class="d-val">${tensValue}:</span> ${data.tensPart}</span>
+        </div>
+      `;
+    }
+
+    if (n >= 13 && n <= 19) {
+      const onesDigit = n % 10;
+      return `
+        <div class="morph-arrow">← Erst Einer, dann 10 (${t('arrow13')})</div>
+        <div class="morph-pills">
+          <span class="morph-pill ones"><span class="d-val">${onesDigit}:</span> ${data.onesPart}</span>
+          <span class="morph-plus">+</span>
+          <span class="morph-pill tens"><span class="d-val">10:</span> ${data.tensPart}</span>
+        </div>
+      `;
+    }
+
+    if (n === 100) {
+      return `
+        <div class="morph-pills">
+          <span class="morph-pill tens"><span class="d-val">100:</span> ${data.fullText}</span>
+        </div>
+      `;
+    }
+
+    if (n >= 20 && n % 10 === 0) {
+      return `
+        <div class="morph-pills">
+          <span class="morph-pill tens"><span class="d-val">${n}:</span> ${data.fullText}</span>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="morph-pills">
+        <span class="morph-pill ones"><span class="d-val">${n}:</span> ${data.fullText}</span>
+      </div>
+    `;
+  }
+
+  function revealAnswer() {
+    if (state.isSpinning || state.currentNumber === null || !state.currentData) return;
+
+    if (state.mode === 'learn') {
+      state.revealed = !state.revealed;
+      if (state.revealed) {
+        renderAnswerDetails(state.currentNumber, state.currentData);
+        el.answerBox.classList.remove('hidden');
+      } else {
+        el.answerBox.classList.add('hidden');
+      }
+      updateRevealButtonLabel();
+      return;
+    }
+
+    stopCountdown();
+    state.revealed = true;
+    renderAnswerDetails(state.currentNumber, state.currentData);
+    el.answerBox.classList.remove('hidden');
+    el.statusHint.textContent = `Richtig / Falsch (${t('statusRevealed')})`;
+  }
+
+  /* =========================================================
+   * 10. EVALUATION, EDGE GLOW, SCORE & HISTORY
+   * ========================================================= */
+  function triggerEdgeGlow(isCorrect) {
+    el.edgeGlow.classList.remove('glow-green', 'glow-red');
+    void el.edgeGlow.offsetWidth;
+    el.edgeGlow.classList.add(isCorrect ? 'glow-green' : 'glow-red');
+  }
+
+  function evaluate(isCorrect) {
+    if (state.isSpinning || state.currentNumber === null || !state.currentData || state.scoredCurrent) {
+      return;
+    }
+
+    stopCountdown();
+    state.scoredCurrent = true;
+
+    const n = state.currentNumber;
+    const word = state.currentData.fullText;
+
+    if (isCorrect) {
+      state.scoreCorrect++;
+      state.wrongNumbers.delete(n);
+      AudioFX.correct();
+      el.richtigBtn.classList.add('selected');
+      el.falschBtn.disabled = true;
+    } else {
+      state.scoreWrong++;
+      state.wrongNumbers.add(n);
+      AudioFX.wrong();
+      el.falschBtn.classList.add('selected');
+      el.richtigBtn.disabled = true;
+    }
+
+    triggerEdgeGlow(isCorrect);
+
+    state.history.unshift({ number: n, word, ok: isCorrect });
+    updateScoreAndHistory();
+    updatePoolUI();
+  }
+
+  function updateScoreAndHistory() {
+    const total = state.scoreCorrect + state.scoreWrong;
+    const pct = total > 0 ? Math.round((state.scoreCorrect / total) * 100) : 0;
+
+    el.scoreCorrect.textContent = String(state.scoreCorrect);
+    el.scoreWrong.textContent = String(state.scoreWrong);
+    el.scorePercent.textContent = `${pct}%`;
+
+    if (state.history.length === 0) {
+      el.historyList.innerHTML = `<div class="history-empty">Noch keine Einträge (${t('emptyHist')})</div>`;
+      return;
+    }
+
+    el.historyList.innerHTML = state.history.map((item) => `
+      <div class="history-item ${item.ok ? 'ok' : 'err'}">
+        <span class="history-num">${item.number}</span>
+        <span class="history-word" title="${item.word}">${item.word}</span>
+        <span class="history-badge">${item.ok ? '✓' : '✗'}</span>
+      </div>
+    `).join('');
+  }
+
+  /* =========================================================
+   * 11. UI UPDATES (MODE, FILTERS, THEME, FULLSCREEN)
+   * ========================================================= */
+  function updatePoolUI() {
+    const base = getBasePool();
+    const available = getAvailablePool();
+    el.wrongCountBadge.textContent = String(state.wrongNumbers.size);
+    el.remainingCount.textContent = String(available.length);
+    el.totalPoolCount.textContent = String(base.length);
+
+    if (!state.isSpinning) {
+      if (state.filter === 'wrong' && base.length === 0) {
+        el.spinBtn.disabled = true;
+        if (state.currentNumber === null) {
+          el.statusHint.textContent = `Noch keine Fehler (${t('statusNoErr')})`;
+        }
+      } else if (available.length === 0) {
+        el.spinBtn.disabled = true;
+        el.statusHint.textContent = `Alle Zahlen fertig (${t('statusDone')})`;
+      } else {
+        el.spinBtn.disabled = false;
+      }
+    }
+  }
+
+  function refreshWheelPreview() {
+    const available = getAvailablePool();
+    state.winningSliceIndex = null;
+    state.hubLiveNumber = null;
+    state.displaySlices = buildDisplaySlices(available);
+    drawWheel();
+    updatePoolUI();
+  }
+
+  function updateShortcutBar() {
+    if (state.mode === 'learn') {
+      el.shortcutBar.innerHTML = `
+        <span>Zahl wählen (${t('scPick')})</span>
+        <span><kbd>←</kbd>/<kbd>→</kbd>Vor/Zurück (${t('scPrevNext')})</span>
+        <span><kbd>↑</kbd>/<kbd>↓</kbd>±10</span>
+        <span><kbd>Enter</kbd>Auflösen/Verbergen (${t('scShowHide')})</span>
+      `;
+    } else if (state.mode === 'practice') {
+      if (state.practiceSubmode === 'write') {
+        el.shortcutBar.innerHTML = `
+          <span><kbd>Enter</kbd>Prüfen / Nächste (${t('scCheckNext')})</span>
+          <span>Sonderzeichen: <strong>ß ü ö ä</strong></span>
+        `;
+      } else {
+        el.shortcutBar.innerHTML = `
+          <span>${t('scClickNum')}</span>
+          <span><kbd>Enter</kbd>/<kbd>Space</kbd>Nächste (${t('next')})</span>
+        `;
+      }
+    } else {
+      el.shortcutBar.innerHTML = `
+        <span><kbd>Space</kbd>Drehen (${t('spin')})</span>
+        <span><kbd>Enter</kbd>Auflösen (${t('reveal')})</span>
+        <span><kbd>G</kbd>/<kbd>→</kbd>Richtig (${t('correct')})</span>
+        <span><kbd>R</kbd>/<kbd>←</kbd>Falsch (${t('wrong')})</span>
+      `;
+    }
+  }
+
+  function applyLanguage() {
+    document.title = `Zahlenrad (${t('brandSub')} 0–100)`;
+    el.brandSub.textContent = `${t('brandSub')} · Interaktive Tafel`;
+    el.modeLearnBtn.textContent = `Lernmodus (${t('modeLearn')})`;
+    el.modeExamBtn.textContent = `Prüfungsmodus (${t('modeExam')})`;
+    el.modePracticeBtn.textContent = `Übung (${t('modePractice')})`;
+
+    el.themeBtn.title = `Design wechseln (${t('themeTip')})`;
+    el.muteBtn.title = `Ton ein/aus (${t('muteTip')})`;
+    el.fullscreenBtn.title = `Vollbild (${t('fsTip')})`;
+    el.fsLabel.textContent = `Vollbild (${t('fullscreen')})`;
+
+    el.stolperBtn.textContent = `Stolpersteine (${t('hardNums')})`;
+    el.wrongFilterLabel.textContent = `Fehler wiederholen (${t('errors')})`;
+    el.noRepeatLabel.textContent = `Ohne Wiederholung (${t('noRepeat')})`;
+    el.noRepeatWrap.title = `Ohne Wiederholung (${t('noRepeat')})`;
+    el.remainingLabel.textContent = `Übrig (${t('remaining')}):`;
+    el.resetPoolBtn.textContent = `Zurücksetzen (${t('reset')}) ↺`;
+    el.resetPoolBtn.title = `Zurücksetzen (${t('reset')})`;
+    el.timerLabel.textContent = `Zeit (${t('time')}):`;
+    el.timerOffBtn.textContent = `Aus (${t('off')})`;
+
+    el.legOnes.textContent = `Einer (${t('ones')})`;
+    el.legTens.textContent = `Zehner (${t('tens')})`;
+    el.legTip.textContent = `Regel (${t('rule')})`;
+    for (let i = 0; i < boardCells.length; i++) {
+      const c = boardCells[i];
+      if (c.classList.contains('has-tip')) {
+        c.title = `${c.dataset.num} — Regelhinweis (${t('ruleTip')})`;
+      }
+    }
+
+    el.spinLabel.textContent = `DREHEN (${t('spin')})`;
+    el.richtigLabel.textContent = `Richtig (${t('correct')})`;
+    el.falschLabel.textContent = `Falsch (${t('wrong')})`;
+    el.statOkLabel.textContent = `Richtig (${t('correct')})`;
+    el.statErrLabel.textContent = `Falsch (${t('wrong')})`;
+    el.statPctLabel.textContent = `Quote (${t('rate')})`;
+    el.historyTitle.textContent = `Verlauf (${t('history')})`;
+    el.clearStatsBtn.textContent = `Leeren (${t('clear')})`;
+
+    el.subWriteBtn.textContent = `Schreiben (${t('subWrite')})`;
+    el.subFindBtn.textContent = `Zahl finden (${t('subFind')})`;
+    el.practiceHint.textContent = state.practiceSubmode === 'write'
+      ? `Auf Deutsch schreiben (${t('writeHint')})`
+      : `Richtige Zahl anklicken (${t('findHint')})`;
+    el.writeInput.placeholder = `Auf Deutsch schreiben... (${t('writePh')})`;
+    el.writeClearBtn.textContent = `Leeren (${t('clear')})`;
+    el.writeCheckLabel.textContent = `Prüfen (${t('check')})`;
+    el.writeNextLabel.textContent = `Nächste (${t('next')})`;
+    el.findNextLabel.textContent = `Nächste (${t('next')})`;
+
+    el.modeTagText.textContent = state.mode === 'exam'
+      ? `Prüfungsmodus (${t('modeExamTag')})`
+      : `Lernmodus (${t('modeLearnTag')})`;
+
+    el.devCredit.innerHTML = `Entwickler (${t('dev')}): <strong>Yusuf Aras</strong>`;
+
+    if (state.currentNumber !== null) {
+      state.currentData = numberToGerman(state.currentNumber);
+      if (state.revealed) {
+        renderAnswerDetails(state.currentNumber, state.currentData);
+      }
+    }
+    if (state.practiceNumber !== null) {
+      state.practiceData = numberToGerman(state.practiceNumber);
+    }
+
+    if (state.mode === 'learn') {
+      el.statusHint.textContent = state.currentNumber !== null
+        ? `Weitere Zahl wählen (${t('statusLearnSel')})`
+        : `Zahl wählen (${t('statusLearn')})`;
+    } else if (state.mode === 'exam') {
+      if (state.isSpinning) {
+        el.statusHint.textContent = `Rad dreht sich... (${t('statusSpin')})`;
+      } else if (state.currentNumber === null) {
+        el.statusHint.textContent = `Zum Starten drehen (${t('statusExam')})`;
+      } else if (state.revealed) {
+        el.statusHint.textContent = `Richtig / Falsch (${t('statusRevealed')})`;
+      } else {
+        el.statusHint.textContent = `Zahl laut vorlesen, dann auflösen (${t('statusLanded')})`;
+      }
+    } else if (state.mode === 'practice' && !state.practiceAnswered && state.practiceNumber !== null) {
+      el.findFeedback.innerHTML = `<span>Welche Zahl ist das? (${t('findAsk')})</span>`;
+    }
+
+    updateRevealButtonLabel();
+    updateListenButton();
+    updateScoreAndHistory();
+    updateShortcutBar();
+  }
+
+  function setLanguage(lang) {
+    if (!I18N[lang]) return;
+    state.lang = lang;
+    el.langSelect.value = lang;
+    applyLanguage();
+  }
+
+  function populateLanguageSelect() {
+    el.langSelect.innerHTML = '';
+    Object.keys(I18N).forEach((code) => {
+      const opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = I18N[code].label;
+      el.langSelect.appendChild(opt);
+    });
+    el.langSelect.value = state.lang;
+  }
+
+  function setMode(mode) {
+    if (state.isSpinning) return;
+    state.mode = mode;
+    const isLearn = mode === 'learn';
+    const isExam = mode === 'exam';
+    const isPractice = mode === 'practice';
+
+    el.appRoot.classList.toggle('mode-learn', isLearn);
+    el.appRoot.classList.toggle('mode-exam', isExam);
+    el.appRoot.classList.toggle('mode-practice', isPractice);
+
+    el.modeLearnBtn.classList.toggle('active', isLearn);
+    el.modeLearnBtn.setAttribute('aria-selected', String(isLearn));
+    el.modeExamBtn.classList.toggle('active', isExam);
+    el.modeExamBtn.setAttribute('aria-selected', String(isExam));
+    el.modePracticeBtn.classList.toggle('active', isPractice);
+    el.modePracticeBtn.setAttribute('aria-selected', String(isPractice));
+
+    el.modeDot.style.background = isExam ? 'var(--red)' : 'var(--primary)';
+    el.modeTagText.textContent = isExam ? `Prüfungsmodus (${t('modeExamTag')})` : `Lernmodus (${t('modeLearnTag')})`;
+
+    el.timerSelector.classList.toggle('visible', isExam);
+    el.countdownWrap.classList.toggle('visible', isExam && state.timerSeconds > 0);
+    stopCountdown();
+    updateShortcutBar();
+
+    if (isLearn) {
+      if (state.lastLearnNumber !== null) {
+        selectLearnNumber(state.lastLearnNumber);
+      } else {
+        state.currentNumber = null;
+        state.currentData = null;
+        state.revealed = false;
+        el.answerBox.classList.add('hidden');
+        el.giantNumber.textContent = '—';
+        el.giantNumber.classList.add('empty');
+        el.revealBtn.disabled = true;
+        updateRevealButtonLabel();
+        el.statusHint.textContent = `Zahl wählen (${t('statusLearn')})`;
+        updateListenButton();
+      }
+      updateBoardFilterHighlights();
+    } else if (isExam) {
+      state.currentNumber = null;
+      state.currentData = null;
+      state.hubLiveNumber = null;
+      state.revealed = false;
+      state.scoredCurrent = false;
+      el.answerBox.classList.add('hidden');
+      el.giantNumber.textContent = '—';
+      el.giantNumber.classList.add('empty');
+      el.revealBtn.disabled = true;
+      updateRevealButtonLabel();
+      el.richtigBtn.disabled = true;
+      el.falschBtn.disabled = true;
+      el.richtigBtn.classList.remove('selected');
+      el.falschBtn.classList.remove('selected');
+      el.statusHint.textContent = `Zum Starten drehen (${t('statusExam')})`;
+      updateListenButton();
+      refreshWheelPreview();
+      requestAnimationFrame(() => resizeCanvas());
+    } else if (isPractice) {
+      updatePoolUI();
+      updateFindBoardHighlights();
+      if (state.practiceNumber === null) {
+        nextPracticeQuestion();
+      } else {
+        updateExtraListenButtons();
+        if (state.practiceSubmode === 'write') {
+          setTimeout(() => el.writeInput.focus(), 40);
+        }
+      }
+    }
+  }
+
+  function setFilter(filter) {
+    if (state.isSpinning) return;
+    state.filter = filter;
+    el.filterBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.filter === filter);
+    });
+
+    if (state.mode === 'learn') {
+      updatePoolUI();
+      updateBoardFilterHighlights();
+      if (filter === 'wrong' && state.wrongNumbers.size === 0 && state.currentNumber === null) {
+        el.statusHint.textContent = `Noch keine Fehler (${t('statusNoErr')})`;
+      }
+      return;
+    }
+
+    if (state.mode === 'practice') {
+      updatePoolUI();
+      updateFindBoardHighlights();
+      nextPracticeQuestion();
+      return;
+    }
+
+    stopCountdown();
+    state.currentNumber = null;
+    state.currentData = null;
+    state.hubLiveNumber = null;
+    state.revealed = false;
+    state.scoredCurrent = false;
+    el.answerBox.classList.add('hidden');
+    el.giantNumber.textContent = '—';
+    el.giantNumber.classList.add('empty');
+    el.revealBtn.disabled = true;
+    updateRevealButtonLabel();
+    el.richtigBtn.disabled = true;
+    el.falschBtn.disabled = true;
+    el.richtigBtn.classList.remove('selected');
+    el.falschBtn.classList.remove('selected');
+    el.statusHint.textContent = filter === 'wrong' && state.wrongNumbers.size === 0
+      ? `Noch keine Fehler (${t('statusNoErr')})`
+      : `Filter gewählt (${t('statusFilter')})`;
+    updateListenButton();
+    refreshWheelPreview();
+  }
+
+  function resetPool() {
+    if (state.isSpinning) return;
+    state.usedNumbers.clear();
+    refreshWheelPreview();
+    if (state.mode === 'practice') {
+      nextPracticeQuestion();
+      return;
+    }
+    if (state.currentNumber === null && getAvailablePool().length > 0) {
+      el.statusHint.textContent = `Zurückgesetzt (${t('statusReset')})`;
+    }
+  }
+
+  function setTimerSeconds(sec) {
+    state.timerSeconds = sec;
+    el.timerOpts.forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.timer) === sec);
+    });
+    const showBar = state.mode === 'exam' && sec > 0;
+    el.countdownWrap.classList.toggle('visible', showBar);
+    stopCountdown();
+    if (showBar && state.currentNumber !== null && !state.revealed && !state.scoredCurrent) {
+      startCountdownIfNeeded();
+    }
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    el.html.setAttribute('data-theme', state.theme);
+    el.themeIcon.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+    drawWheel();
+  }
+
+  function toggleMute() {
+    state.muted = !state.muted;
+    el.muteIcon.innerHTML = state.muted ? ICONS.soundOff : ICONS.soundOn;
+  }
+
+  function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || null;
+  }
+
+  function toggleFullscreen() {
+    try {
+      const root = document.documentElement;
+      if (!getFullscreenElement()) {
+        const req = root.requestFullscreen || root.webkitRequestFullscreen || root.mozRequestFullScreen;
+        if (typeof req === 'function') {
+          const res = req.call(root);
+          if (res && typeof res.catch === 'function') res.catch(() => {});
+        }
+      } else {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen;
+        if (typeof ex === 'function') {
+          const res = ex.call(document);
+          if (res && typeof res.catch === 'function') res.catch(() => {});
+        }
+      }
+    } catch (_err) {
+      // ignore unsupported environments
+    }
+  }
+
+  /* =========================================================
+   * 11b. MODE 3: ÜBUNG (SCHREIBEN + ZAHL FINDEN)
+   * ========================================================= */
+  let findCells = [];
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderFindGrid() {
+    const frag = document.createDocumentFragment();
+    findCells = [el.findZeroCell];
+    el.findZeroCell.addEventListener('click', () => handleFindClick(0));
+
+    for (let n = 1; n <= 100; n++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'num-cell';
+      btn.dataset.findNum = String(n);
+      btn.textContent = String(n);
+      btn.setAttribute('role', 'gridcell');
+      if (n % 10 === 0) btn.classList.add('is-ten');
+      btn.addEventListener('click', () => handleFindClick(n));
+      frag.appendChild(btn);
+      findCells.push(btn);
+    }
+
+    el.findGrid.innerHTML = '';
+    el.findGrid.appendChild(frag);
+    updateFindBoardHighlights();
+  }
+
+  function updateFindBoardHighlights() {
+    if (!findCells.length) return;
+    const baseSet = new Set(getBasePool());
+    const dimOutside = state.filter !== '0-100';
+    for (let i = 0; i < findCells.length; i++) {
+      const cell = findCells[i];
+      const num = Number(cell.dataset.findNum);
+      cell.classList.toggle('is-dimmed', dimOutside && !baseSet.has(num));
+    }
+  }
+
+  function clearFindCellStates() {
+    for (let i = 0; i < findCells.length; i++) {
+      findCells[i].classList.remove('is-correct', 'is-wrong');
+    }
+  }
+
+  function setPracticeSubmode(submode) {
+    state.practiceSubmode = submode;
+    const isWrite = submode === 'write';
+    el.subWriteBtn.classList.toggle('active', isWrite);
+    el.subWriteBtn.setAttribute('aria-selected', String(isWrite));
+    el.subFindBtn.classList.toggle('active', !isWrite);
+    el.subFindBtn.setAttribute('aria-selected', String(!isWrite));
+    el.writeView.classList.toggle('hidden', !isWrite);
+    el.findView.classList.toggle('hidden', isWrite);
+    el.practiceHint.textContent = isWrite
+      ? `Auf Deutsch schreiben (${t('writeHint')})`
+      : `Richtige Zahl anklicken (${t('findHint')})`;
+    updateShortcutBar();
+    nextPracticeQuestion();
+  }
+
+  function nextPracticeQuestion() {
+    const pool = getAvailablePool();
+    state.practiceAnswered = false;
+    el.writeFeedback.classList.add('hidden');
+    el.writeFeedback.classList.remove('ok', 'err');
+    el.writeInput.value = '';
+    el.writeInput.classList.remove('is-correct', 'is-wrong');
+    clearFindCellStates();
+    el.findFeedback.classList.remove('ok', 'err');
+
+    if (pool.length === 0) {
+      state.practiceNumber = null;
+      state.practiceData = null;
+      const msg = state.filter === 'wrong' && state.wrongNumbers.size === 0
+        ? `Noch keine Fehler (${t('statusNoErr')})`
+        : `Alle Zahlen fertig (${t('statusDone')})`;
+      el.writeNumber.textContent = '—';
+      el.writeNumber.classList.add('empty');
+      el.writeInput.disabled = true;
+      el.writeCheckBtn.disabled = true;
+      el.findPromptWord.textContent = '—';
+      el.findFeedback.innerHTML = `<span>${msg}</span>`;
+      updateExtraListenButtons();
+      return;
+    }
+
+    let next = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1 && next === state.practiceNumber) {
+      next = pool[(pool.indexOf(next) + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length];
+    }
+
+    state.practiceNumber = next;
+    state.practiceData = numberToGerman(next);
+
+    el.writeNumber.textContent = String(next);
+    el.writeNumber.classList.remove('empty');
+    el.writeInput.disabled = false;
+    el.writeCheckBtn.disabled = false;
+    el.findPromptWord.textContent = state.practiceData.fullText;
+    el.findFeedback.innerHTML = `<span>Welche Zahl ist das? (${t('findAsk')})</span>`;
+    updateFindBoardHighlights();
+    updateExtraListenButtons();
+
+    if (state.mode === 'practice' && state.practiceSubmode === 'write') {
+      setTimeout(() => el.writeInput.focus(), 30);
+    }
+  }
+
+  function recordPracticeResult(n, data, isCorrect) {
+    if (state.noRepeat) {
+      state.usedNumbers.add(n);
+    }
+    if (isCorrect) {
+      state.scoreCorrect++;
+      state.wrongNumbers.delete(n);
+      AudioFX.correct();
+    } else {
+      state.scoreWrong++;
+      state.wrongNumbers.add(n);
+      AudioFX.wrong();
+    }
+    triggerEdgeGlow(isCorrect);
+    state.history.unshift({ number: n, word: data.fullText, ok: isCorrect });
+    updateScoreAndHistory();
+    updatePoolUI();
+    updateBoardFilterHighlights();
+  }
+
+  function checkWriteAnswer() {
+    if (state.practiceNumber === null || !state.practiceData || state.practiceAnswered) return;
+    const raw = el.writeInput.value.trim().toLowerCase();
+    if (!raw) {
+      el.writeInput.focus();
+      return;
+    }
+
+    const n = state.practiceNumber;
+    const data = state.practiceData;
+    const isCorrect = n === 100
+      ? (raw === 'hundert' || raw === 'einhundert')
+      : (raw === data.fullText);
+
+    state.practiceAnswered = true;
+    el.writeCheckBtn.disabled = true;
+    el.writeInput.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+
+    recordPracticeResult(n, data, isCorrect);
+
+    el.writeFeedback.classList.remove('hidden', 'ok', 'err');
+    el.writeFeedback.classList.add(isCorrect ? 'ok' : 'err');
+    if (isCorrect) {
+      el.writeFbTitle.textContent = `Richtig! (${t('correct')}!)`;
+      el.writeFbCompare.textContent = n === 100 ? 'hundert / einhundert' : '';
+    } else {
+      el.writeFbTitle.textContent = `Falsch! (${t('wrong')}!)`;
+      el.writeFbCompare.innerHTML = `${t('yourAns')}: <strong>${escapeHTML(el.writeInput.value.trim())}</strong> · ${t('correctAns')}: <strong>${data.fullText}${n === 100 ? ' / einhundert' : ''}</strong>`;
+    }
+
+    el.writeFbWord.innerHTML = buildWordHTML(n, data);
+    el.writeFbMorph.innerHTML = buildMorphologyHTML(n, data);
+    if (data.grammarTip) {
+      el.writeFbTip.innerHTML = `<span style="margin-top:2px;flex-shrink:0;">${ICONS.info}</span><span>${data.grammarTip}</span>`;
+      el.writeFbTip.classList.remove('hidden');
+    } else {
+      el.writeFbTip.classList.add('hidden');
+    }
+  }
+
+  function insertWriteChar(ch) {
+    if (el.writeInput.disabled) return;
+    const start = typeof el.writeInput.selectionStart === 'number' ? el.writeInput.selectionStart : el.writeInput.value.length;
+    const end = typeof el.writeInput.selectionEnd === 'number' ? el.writeInput.selectionEnd : el.writeInput.value.length;
+    const val = el.writeInput.value;
+    el.writeInput.value = val.slice(0, start) + ch + val.slice(end);
+    const pos = start + ch.length;
+    el.writeInput.setSelectionRange(pos, pos);
+    el.writeInput.focus();
+  }
+
+  function handleFindClick(clickedNum) {
+    if (state.mode !== 'practice' || state.practiceSubmode !== 'find') return;
+    if (state.practiceNumber === null || !state.practiceData || state.practiceAnswered) return;
+
+    const baseSet = new Set(getBasePool());
+    if (state.filter !== '0-100' && !baseSet.has(clickedNum)) return;
+
+    const target = state.practiceNumber;
+    const data = state.practiceData;
+    const isCorrect = clickedNum === target;
+    state.practiceAnswered = true;
+
+    recordPracticeResult(target, data, isCorrect);
+
+    if (findCells[target]) findCells[target].classList.add('is-correct');
+    if (!isCorrect && findCells[clickedNum]) findCells[clickedNum].classList.add('is-wrong');
+
+    el.findFeedback.classList.remove('ok', 'err');
+    el.findFeedback.classList.add(isCorrect ? 'ok' : 'err');
+    if (isCorrect) {
+      const tipText = data.grammarTip ? ` · ${data.grammarTip}` : '';
+      el.findFeedback.innerHTML = `<span>Richtig! (${t('correct')}!) <strong>${target}</strong> = ${data.fullText}${tipText}</span>`;
+    } else {
+      const clickedWord = numberToGerman(clickedNum).fullText;
+      el.findFeedback.innerHTML = `<span>Falsch! (${t('wrong')}!) <strong>${clickedNum}</strong> = ${clickedWord} · Richtig: <strong>${target}</strong> (${data.fullText})</span>`;
+    }
+  }
+
+  /* =========================================================
+   * 12. EVENT BINDINGS
+   * ========================================================= */
+  el.modeLearnBtn.addEventListener('click', () => setMode('learn'));
+  el.modeExamBtn.addEventListener('click', () => setMode('exam'));
+  el.modePracticeBtn.addEventListener('click', () => setMode('practice'));
+  el.langSelect.addEventListener('change', (e) => {
+    setLanguage(e.target.value);
+    el.langSelect.blur();
+  });
+
+  el.subWriteBtn.addEventListener('click', () => setPracticeSubmode('write'));
+  el.subFindBtn.addEventListener('click', () => setPracticeSubmode('find'));
+  el.writeListenBtn.addEventListener('click', () => state.practiceData && speakText(state.practiceData.fullText));
+  el.findListenBtn.addEventListener('click', () => state.practiceData && speakText(state.practiceData.fullText));
+  el.writeCheckBtn.addEventListener('click', checkWriteAnswer);
+  el.writeNextBtn.addEventListener('click', nextPracticeQuestion);
+  el.findNextBtn.addEventListener('click', nextPracticeQuestion);
+  el.umlautBtns.forEach((btn) => {
+    btn.addEventListener('click', () => insertWriteChar(btn.dataset.char));
+  });
+  el.writeBackBtn.addEventListener('click', () => {
+    if (el.writeInput.disabled) return;
+    const start = typeof el.writeInput.selectionStart === 'number' ? el.writeInput.selectionStart : el.writeInput.value.length;
+    const end = typeof el.writeInput.selectionEnd === 'number' ? el.writeInput.selectionEnd : el.writeInput.value.length;
+    if (start !== end) {
+      el.writeInput.value = el.writeInput.value.slice(0, start) + el.writeInput.value.slice(end);
+      el.writeInput.setSelectionRange(start, start);
+    } else if (start > 0) {
+      el.writeInput.value = el.writeInput.value.slice(0, start - 1) + el.writeInput.value.slice(end);
+      el.writeInput.setSelectionRange(start - 1, start - 1);
+    }
+    el.writeInput.focus();
+  });
+  el.writeClearBtn.addEventListener('click', () => {
+    el.writeInput.value = '';
+    el.writeInput.focus();
+  });
+  el.writeInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (state.practiceAnswered) {
+        nextPracticeQuestion();
+      } else {
+        checkWriteAnswer();
+      }
+    }
+  });
+  el.themeBtn.addEventListener('click', toggleTheme);
+  el.muteBtn.addEventListener('click', toggleMute);
+  el.fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+  const onFsChange = () => {
+    el.fsIcon.innerHTML = getFullscreenElement() ? ICONS.collapse : ICONS.expand;
+    setTimeout(resizeCanvas, 80);
+  };
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('mozfullscreenchange', onFsChange);
+
+  el.filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+  });
+
+  el.noRepeatToggle.addEventListener('change', (e) => {
+    state.noRepeat = e.target.checked;
+    refreshWheelPreview();
+  });
+
+  el.resetPoolBtn.addEventListener('click', resetPool);
+
+  el.timerOpts.forEach((btn) => {
+    btn.addEventListener('click', () => setTimerSeconds(Number(btn.dataset.timer)));
+  });
+
+  el.spinBtn.addEventListener('click', spinWheel);
+
+  el.wheelCanvas.addEventListener('click', (e) => {
+    const rect = el.wheelCanvas.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    const dist = Math.hypot(dx, dy);
+    const hubRadius = Math.max(28, wheelSize * 0.13) * 1.15;
+    if (dist <= hubRadius || dist <= wheelSize * 0.465) {
+      spinWheel();
+    }
+  });
+
+  el.revealBtn.addEventListener('click', revealAnswer);
+  el.listenBtn.addEventListener('click', speakCurrentNumber);
+  el.richtigBtn.addEventListener('click', () => evaluate(true));
+  el.falschBtn.addEventListener('click', () => evaluate(false));
+
+  el.clearStatsBtn.addEventListener('click', () => {
+    state.scoreCorrect = 0;
+    state.scoreWrong = 0;
+    state.history = [];
+    updateScoreAndHistory();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+    if (state.mode === 'learn') {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        revealAnswer();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        selectLearnNumber(state.currentNumber === null ? 0 : Math.min(100, state.currentNumber + 1));
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        selectLearnNumber(state.currentNumber === null ? 0 : Math.max(0, state.currentNumber - 1));
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectLearnNumber(state.currentNumber === null ? 1 : Math.min(100, state.currentNumber === 0 ? 1 : state.currentNumber + 10));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectLearnNumber(state.currentNumber === null ? 0 : state.currentNumber <= 10 ? 0 : state.currentNumber - 10);
+      }
+      return;
+    }
+
+    if (state.mode === 'practice') {
+      if (state.practiceSubmode === 'find' && (e.key === 'Enter' || e.code === 'Space')) {
+        if (state.practiceAnswered) {
+          e.preventDefault();
+          nextPracticeQuestion();
+        }
+      }
+      return;
+    }
+
+    if (e.code === 'Space') {
+      e.preventDefault();
+      spinWheel();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      revealAnswer();
+    } else if (e.key === 'g' || e.key === 'G' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      evaluate(true);
+    } else if (e.key === 'r' || e.key === 'R' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      evaluate(false);
+    }
+  });
+
+  /* =========================================================
+   * 13. INITIALIZATION
+   * ========================================================= */
+  if ('speechSynthesis' in window) {
+    detectGermanVoice();
+    if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = detectGermanVoice;
+    }
+  } else {
+    detectGermanVoice();
+  }
+
+  populateLanguageSelect();
+  renderNumberGrid();
+  renderFindGrid();
+  state.displaySlices = buildDisplaySlices(getAvailablePool());
+  updatePoolUI();
+  applyLanguage();
+
+  if (typeof ResizeObserver === 'function') {
+    const ro = new ResizeObserver(() => resizeCanvas());
+    ro.observe(el.wheelContainer);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+})();
+</script>
+</body>
+</html>
